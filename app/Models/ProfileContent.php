@@ -35,7 +35,7 @@ class ProfileContent extends Model
                 return Storage::url($this->content);
             }
         }
-        return asset('images/placeholder-logo.png');
+        return asset('images/logo.jpg');
     }
 
     // Accessor untuk mendapatkan URL Google Maps embed dari Lat/Long

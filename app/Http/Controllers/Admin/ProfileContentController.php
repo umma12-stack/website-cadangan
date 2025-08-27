@@ -32,6 +32,9 @@ class ProfileContentController extends Controller
             case 'sekilas_desa':
                 $title = 'Sekilas Desa';
                 break;
+            case 'nama_kepala_desa':
+                $title = 'Nama Kepala Desa';
+                break;
             case 'contact_address':
                 $title = 'Alamat Kantor Desa';
                 break;

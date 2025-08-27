@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CommentController;
+use App\Http\Controllers\Admin\DataStatistikController;
 use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\GalleryController;
 use Illuminate\Support\Facades\Route;
@@ -56,6 +57,8 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(fu
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('admin.comments.destroy');
     // --- Rute Lembaga Desa ---
     Route::resource('institutions', InstitutionController::class)->names('admin.institutions');
+    // --- Rute Data Statistik ---
+    Route::resource('data-statistik', DataStatistikController::class)->names('admin.data-statistik');
     // --- Rute Konten Profil (Visi, Misi, Sejarah, Struktur) ---
     // Gunakan rute kustom karena bukan CRUD Resource standar
     Route::get('/profile-contents/{key}/edit', [ProfileContentController::class, 'edit'])->name('admin.profile-contents.edit');

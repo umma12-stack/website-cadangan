@@ -49,6 +49,8 @@
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sejarah Desa</a>
                         <a href="{{ route('profil.struktur') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Struktur Pemerintahan</a>
+                        <a href="{{ route('profil.struktur') }}"
+                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Geografis Desa</a>
                     </div>
                 </div>
                 <div class="relative" x-data="{ dropdownOpenLayanan: false }" @mouseenter="dropdownOpenLayanan = true"
@@ -67,23 +69,25 @@
                     <div x-show="dropdownOpenLayanan" x-transition
                         class="absolute top-10 right-0 mt-2 w-max bg-white shadow-lg rounded-md py-4 z-50">
                         <a href="{{ route('service-procedures') }}"
-                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Prosedur Layanan</a>
+                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Daftar Layanan</a>
                         <a href="{{ route('documents') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dokumen Desa</a>
+                        <a href="{{ route('documents') }}"
+                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aduan / Laporan</a>
                     </div>
                 </div>
 
                 {{-- NAV-LINK UTAMA LAINNYA --}}
-                <x-nav-link :href="route('potentials')" :active="request()->routeIs('potentials')"
-                    class="text-white text-base font-semibold hover:text-yellow-200">Potensi</x-nav-link>
+                {{-- <x-nav-link :href="route('potentials')" :active="request()->routeIs('potentials')"
+                    class="text-white text-base font-semibold hover:text-yellow-200">Potensi</x-nav-link>  --}}
                 <x-nav-link :href="route('news')" :active="request()->routeIs('news')"
                     class="text-white text-base font-semibold hover:text-yellow-200">Berita</x-nav-link>
-                <x-nav-link :href="route('gallery')" :active="request()->routeIs('gallery')"
-                    class="text-white text-base font-semibold hover:text-yellow-200">Galeri</x-nav-link>
+                {{--<x-nav-link :href="route('gallery')" :active="request()->routeIs('gallery')"
+                    class="text-white text-base font-semibold hover:text-yellow-200">Galeri</x-nav-link>--}}
                 <x-nav-link :href="route('institutions.index')" :active="request()->routeIs('institutions.index')"
                     class="text-white text-base font-semibold hover:text-yellow-200">Lembaga Desa</x-nav-link>
                 <x-nav-link :href="route('products')" :active="request()->routeIs('products')"
-                    class="text-white text-base font-semibold hover:text-yellow-200">UMKM Desa</x-nav-link>
+                    class="text-white text-base font-semibold hover:text-yellow-200">BumDesa</x-nav-link>
             </div>
             <div class="flex items-center space-x-4">
                 @auth
@@ -115,12 +119,14 @@
                         </x-slot>
                     </x-dropdown>
                 @else
-                    {{-- <a href="{{ route('login') }}"
-                        class="text-white text-base font-semibold hover:text-yellow-200">Masuk</a>
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                            class="text-white text-base font-semibold hover:text-yellow-200 ml-4">Daftar</a>
-                    @endif --}}
+                    <div class="hidden sm:flex items-center space-x-4">
+                        <a href="{{ route('login') }}"
+                            class="text-white text-base font-semibold border border-white rounded-md px-3 py-1 hover:bg-white hover:text-desa-green-800 transition-colors duration-200">Masuk</a>
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}"
+                                class="text-white text-base font-semibold hover:text-yellow-200">Daftar</a>
+                        @endif
+                    </div>
                 @endauth
 
                 <button @click="open = !open" type="button"
@@ -188,7 +194,7 @@
             <x-responsive-nav-link :href="route('institutions.index')"
                 class="block text-white hover:bg-desa-green-700 px-3 py-2 rounded-md">Lembaga
                 Desa</x-responsive-nav-link>
-            {{-- @auth
+            @auth
                 <div class="mt-4 border-t border-gray-700 pt-4">
                     <x-responsive-nav-link :href="route('admin.dashboard')"
                         class="block text-white hover:bg-desa-green-700 px-3 py-2 rounded-md">Dashboard
@@ -211,7 +217,7 @@
                             class="block text-white hover:bg-desa-green-700 px-3 py-2 rounded-md">Daftar</x-responsive-nav-link>
                     @endif
                 </div>
-            @endauth --}}
+            @endauth
         </div>
     </div>
 </nav>

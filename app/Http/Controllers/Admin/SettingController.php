@@ -63,6 +63,9 @@ class SettingController extends Controller
             'social_media_instagram',
             'social_media_twitter',
             'social_media_tiktok',
+            'nama_kepala_desa',
+            'periode_kepala_desa',
+            'avatar_kepala_desa'
         ];
 
         $settings = [];
@@ -188,6 +191,17 @@ class SettingController extends Controller
             'social_media_tiktok_content' => 'nullable|url|max:255',
             'social_media_tiktok_title' => 'required|string|max:255',
             'social_media_tiktok_type' => ['required', Rule::in(['text', 'richtext', 'url', 'image', 'color'])],
+
+            'nama_kepala_desa_content' => 'required|string|max:255',
+            'nama_kepala_desa_title' => 'required|string|max:255',
+
+            'periode_kepala_desa_content' => 'required|string|max:255',
+            'periode_kepala_desa_title' => 'required|string|max:255',
+
+            'avatar_kepala_desa_content' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'avatar_kepala_desa_title' => 'nullable|string',
+            'avatar_kepala_desa_type' => ['required', Rule::in(['text', 'richtext', 'url', 'image', 'color'])],
+            'remove_avatar_kepala_desa_content' => 'nullable|boolean',
         ];
 
         $allowedTypes = ['text', 'richtext', 'url', 'image', 'color'];
@@ -214,6 +228,9 @@ class SettingController extends Controller
             'social_media_instagram',
             'social_media_twitter',
             'social_media_tiktok',
+            'nama_kepala_desa',
+            'periode_kepala_desa',
+            'avatar_kepala_desa'
         ];
         foreach ($keysToProcess as $key) {
             // Logika khusus untuk koordinat (sudah ada di bawah)
@@ -223,7 +240,7 @@ class SettingController extends Controller
 
             $profileContent = ProfileContent::firstOrCreate(['key' => $key]);
 
-            if ($key === 'site_logo') {
+            if ($key === 'site_logo' || $key === 'avatar_kepala_desa') {
                 if ($request->hasFile($key . '_content')) {
                     if ($profileContent->content && !(Str::startsWith($profileContent->content, 'http://') || Str::startsWith($profileContent->content, 'https://')) && Storage::disk('public')->exists($profileContent->content)) {
                         Storage::disk('public')->delete($profileContent->content);

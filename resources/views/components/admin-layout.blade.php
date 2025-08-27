@@ -399,7 +399,7 @@
                     </ul>
                 </li>
 
-                <li x-data="{ open: {{ request()->routeIs('admin.profile-contents.edit') ? 'true' : 'false' }} }">
+                <li x-data="{ open: {{ request()->routeIs('admin.profile-contents.edit', 'admin.data-statistik.*') ? 'true' : 'false' }} }">
                     <button @click="open = !open"
                         class="flex items-center justify-between w-full p-2 rounded-lg
                                text-gray-700 dark:text-gray-200
@@ -469,10 +469,20 @@
                                       transition-colors duration-150 ease-in-out
                                       {{ request()->route('key') == 'sekilas_desa' ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
                                 Sekilas Desa
-                            </a>
-                        </li>
-                    </ul>
-                </li>
+                           </a>
+                       </li>
+                       <li>
+                           <a href="{{ route('admin.data-statistik.index') }}"
+                               class="block w-full p-2 rounded-md text-sm
+                                     text-gray-700 dark:text-gray-200
+                                     hover:bg-gray-200 dark:hover:bg-gray-600
+                                     transition-colors duration-150 ease-in-out
+                                     {{ request()->routeIs('admin.data-statistik.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                               Data Statistik
+                           </a>
+                       </li>
+                   </ul>
+               </li>
 
                 <li x-data="{ open: {{ request()->routeIs('admin.service-procedures.*') ? 'true' : 'false' }} }">
                     <button @click="open = !open"

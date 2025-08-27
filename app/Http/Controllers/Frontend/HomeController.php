@@ -8,6 +8,7 @@ use App\Models\Potential;
 use App\Models\News;
 use App\Models\Gallery;
 use App\Models\ProfileContent;
+use App\Models\DataStatistik;
 
 class HomeController extends Controller
 {
@@ -25,6 +26,9 @@ class HomeController extends Controller
         $contactAddress = ProfileContent::where('key', 'contact_address')->first();
         $contactPhone = ProfileContent::where('key', 'contact_phone')->first();
         $contactEmail = ProfileContent::where('key', 'contact_email')->first();
+        $namaKepalaDesa = ProfileContent::where('key', 'nama_kepala_desa')->first();
+        $avatarKepalaDesa = ProfileContent::where('key', 'avatar_kepala_desa')->first();
+        $periodeKepalaDesa = ProfileContent::where('key', 'periode_kepala_desa')->first();
         // --- PERBAIKAN DI SINI UNTUK GOOGLE MAPS ---
         // Ambil entri ProfileContent untuk latitude dan longitude secara terpisah
         $googleMapsLatitudeContent = ProfileContent::where('key', 'Maps_latitude')->first();
@@ -45,6 +49,8 @@ class HomeController extends Controller
 
         $villageName = ProfileContent::where('key', 'village_name')->first();
 
+        // Ambil data statistik yang aktif dan diurutkan
+        $dataStatistik = DataStatistik::active()->ordered()->get();
 
         return view('frontend.home', compact(
             'sliders',
@@ -56,7 +62,11 @@ class HomeController extends Controller
             'contactPhone',
             'contactEmail',
             'googleMapsEmbedUrl',
-            'villageName'
+            'villageName',
+            'dataStatistik',
+            'namaKepalaDesa',
+            'avatarKepalaDesa',
+            'periodeKepalaDesa'
         ));
     }
 }

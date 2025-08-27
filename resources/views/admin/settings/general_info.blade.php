@@ -39,6 +39,21 @@
                             'errors' => $errors,
                         ])
                         @include('admin.settings.partials._setting_field', [
+                            'setting' => $settings['nama_kepala_desa'],
+                            'key' => 'nama_kepala_desa',
+                            'errors' => $errors,
+                        ])
+                        @include('admin.settings.partials._setting_field', [
+                            'setting' => $settings['periode_kepala_desa'],
+                            'key' => 'periode_kepala_desa',
+                            'errors' => $errors,
+                        ])
+                        @include('admin.settings.partials._setting_field', [
+                            'setting' => $settings['avatar_kepala_desa'],
+                            'key' => 'avatar_kepala_desa',
+                            'errors' => $errors,
+                        ])
+                        @include('admin.settings.partials._setting_field', [
                             'setting' => $settings['site_meta_description'],
                             'key' => 'site_meta_description',
                             'errors' => $errors,

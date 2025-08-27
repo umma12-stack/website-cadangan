@@ -92,7 +92,7 @@
                             class="ml-2 text-sm text-gray-600 dark:text-gray-300">Hapus Gambar Saat Ini</label>
                     </div>
                 @else
-                    <img id="{{ $key }}-preview" src="{{ asset('images/placeholder-image.png') }}"
+                    <img id="{{ $key }}-preview" src="{{ asset('images/logo.jpg') }}"
                         alt="Pratinjau Gambar"
                         class="hidden h-24 w-auto object-cover rounded-md mt-2 border dark:border-gray-700">
                 @endif
