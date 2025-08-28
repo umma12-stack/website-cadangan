@@ -276,7 +276,7 @@
                     </div>
                 </div>
 
-                <!-- Program Desa Tab -->
+                <!-- Program Desa -->
                 <div x-show="activeTab === 'program'" x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 transform translate-y-4"
                     x-transition:enter-end="opacity-100 transform translate-y-0"
@@ -298,67 +298,25 @@
                             <!-- Program Prioritas -->
                             <div x-show="programTab === 'prioritas'" class="max-w-4xl mx-auto">
                                 <div class="space-y-6">
-                                    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                    @forelse ($programDesa as $index => $program)
                                         <div
-                                            class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
-                                            1</div>
-                                        <div>
-                                            <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
-                                                Pembangunan Infrastruktur Pertanian</h4>
-                                            <p class="text-gray-600 dark:text-gray-300">Pengembangan irigasi dan jalan
-                                                usaha tani untuk mendukung aktivitas pertanian yang lebih produktif.</p>
+                                            class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                            <div
+                                                class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
+                                                {{ $program->urutan }}</div>
+                                            <div>
+                                                <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
+                                                    {{ $program->name }}</h4>
+                                                <p class="text-gray-600 dark:text-gray-300"> {{ $program->deskripsi }}
+                                                </p>
+                                            </div>
                                         </div>
-                                    </div>
-
-                                    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                    @empty
                                         <div
-                                            class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
-                                            2</div>
-                                        <div>
-                                            <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
-                                                Pengembangan BUMDES</h4>
-                                            <p class="text-gray-600 dark:text-gray-300">Penguatan kapasitas BUMDES
-                                                dalam pengolahan hasil pertanian untuk meningkatkan nilai tambah produk
-                                                desa.</p>
+                                            class="relative w-full overflow-hidden h-screen flex items-center justify-center">
+                                            <p class="text-gray-600 text-xl">Tidak ada program desa yang tersedia.</p>
                                         </div>
-                                    </div>
-
-                                    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                                        <div
-                                            class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
-                                            3</div>
-                                        <div>
-                                            <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
-                                                Pelatihan Digital untuk Pemuda</h4>
-                                            <p class="text-gray-600 dark:text-gray-300">Program pengembangan
-                                                keterampilan digital bagi generasi muda desa untuk menghadapi era
-                                                ekonomi digital.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                                        <div
-                                            class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
-                                            4</div>
-                                        <div>
-                                            <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
-                                                Modernisasi Layanan Administrasi</h4>
-                                            <p class="text-gray-600 dark:text-gray-300">Peningkatan sistem administrasi
-                                                berbasis teknologi untuk pelayanan publik yang lebih efisien.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                                        <div
-                                            class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
-                                            5</div>
-                                        <div>
-                                            <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
-                                                Pengembangan Wisata Desa</h4>
-                                            <p class="text-gray-600 dark:text-gray-300">Pengembangan potensi wisata
-                                                desa berbasis kearifan lokal dan keunikan budaya setempat.</p>
-                                        </div>
-                                    </div>
+                                    @endforelse
                                 </div>
                             </div>
                         </div>

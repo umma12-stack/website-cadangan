@@ -9,6 +9,7 @@ use App\Models\News;
 use App\Models\Gallery;
 use App\Models\ProfileContent;
 use App\Models\DataStatistik;
+use App\Models\ProgramDesa;
 
 class HomeController extends Controller
 {
@@ -52,6 +53,9 @@ class HomeController extends Controller
         // Ambil data statistik yang aktif dan diurutkan
         $dataStatistik = DataStatistik::active()->ordered()->get();
 
+        // Ambil data statistik yang aktif dan diurutkan
+        $programDesa = ProgramDesa::ordered()->get();
+
         return view('frontend.home', compact(
             'sliders',
             'potentials',
@@ -64,6 +68,7 @@ class HomeController extends Controller
             'googleMapsEmbedUrl',
             'villageName',
             'dataStatistik',
+            'programDesa',
             'namaKepalaDesa',
             'avatarKepalaDesa',
             'periodeKepalaDesa'

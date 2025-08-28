@@ -481,6 +481,16 @@
                                Data Statistik
                            </a>
                        </li>
+                         <li>
+                           <a href="{{ route('admin.program-desa.index') }}"
+                               class="block w-full p-2 rounded-md text-sm
+                                     text-gray-700 dark:text-gray-200
+
+                                     {{ request()->routeIs('admin.program-desa.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                               Program Desa                                     hover:bg-gray-200 dark:hover:bg-gray-600
+                                     transition-colors duration-150 ease-in-out
+                           </a>
+                       </li>
                    </ul>
                </li>
 

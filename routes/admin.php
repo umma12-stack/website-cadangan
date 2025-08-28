@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\PotentialController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProfileContentController;
+use App\Http\Controllers\Admin\ProgramDesaController;
 use App\Http\Controllers\Admin\ServiceProcedureController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\ThemeSettingController;
@@ -59,6 +60,8 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(fu
     Route::resource('institutions', InstitutionController::class)->names('admin.institutions');
     // --- Rute Data Statistik ---
     Route::resource('data-statistik', DataStatistikController::class)->names('admin.data-statistik');
+    // --- Rute Program Desa ---
+    Route::resource('program-desa', ProgramDesaController::class)->names('admin.program-desa');
     // --- Rute Konten Profil (Visi, Misi, Sejarah, Struktur) ---
     // Gunakan rute kustom karena bukan CRUD Resource standar
     Route::get('/profile-contents/{key}/edit', [ProfileContentController::class, 'edit'])->name('admin.profile-contents.edit');
