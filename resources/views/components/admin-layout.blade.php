@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <meta name="description" content="{{ config('app.description', 'Dasbor Admin Desa Orakeri') }}">
+    <meta name="description" content="{{ config('app.description', 'Dasbor Admin Desa') }}">
     <script>
         // Check local storage for theme preference immediately
         const theme = localStorage.getItem('theme');
@@ -18,7 +18,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-    <meta name="description" content="{{ $villageName->content ?? 'Website resmi Desa Orakeri.' }}">
+    <meta name="description" content="{{ $villageName->content ?? 'Website resmi Desa.' }}">
     <title>{{ $villageName->content ?? config('app.name', 'Laravel') }}</title>
     <link rel="icon" href="{{ Storage::url($siteLogo->content) }}" type="image/png">
     @livewireStyles
@@ -451,6 +451,16 @@
                                 Sejarah
                             </a>
                         </li>
+                                                <li>
+                            <a href="{{ route('admin.profile-contents.edit', 'geografis') }}"
+                                class="block w-full p-2 rounded-md text-sm
+                                      text-gray-700 dark:text-gray-200
+                                      hover:bg-gray-200 dark:hover:bg-gray-600
+                                      transition-colors duration-150 ease-in-out
+                                      {{ request()->route('key') == 'geografis' ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                                Geografis
+                            </a>
+                        </li>
                         <li>
                             <a href="{{ route('admin.profile-contents.edit', 'struktur_pemerintahan') }}"
                                 class="block w-full p-2 rounded-md text-sm
@@ -484,11 +494,11 @@
                          <li>
                            <a href="{{ route('admin.program-desa.index') }}"
                                class="block w-full p-2 rounded-md text-sm
-                                     text-gray-700 dark:text-gray-200
-
-                                     {{ request()->routeIs('admin.program-desa.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
-                               Program Desa                                     hover:bg-gray-200 dark:hover:bg-gray-600
+                                     text-gray-700 dark:text-gray-200 
+                                     hover:bg-gray-200 dark:hover:bg-gray-600
                                      transition-colors duration-150 ease-in-out
+                                     {{ request()->routeIs('admin.program-desa.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                               Program Desa
                            </a>
                        </li>
                    </ul>

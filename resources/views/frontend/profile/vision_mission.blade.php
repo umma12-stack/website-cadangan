@@ -1,7 +1,7 @@
 <x-app-layout>
     {{-- <x-slot name="header">
         <h2 class="font-semibold text-xl text-accent leading-tight">
-            {{ __('Visi & Misi Desa Orakeri') }}
+            {{ __('Visi & Misi Desa') }}
         </h2>
     </x-slot> --}}
 

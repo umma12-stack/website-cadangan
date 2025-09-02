@@ -14,7 +14,7 @@ use App\Http\Controllers\Frontend\PotentialController;
 use App\Http\Controllers\Frontend\ProductController;
 use App\Http\Controllers\Frontend\ServiceProcedureController;
 
-// --- RUTE FRONTEND PUBLIK DESA ORAKERI ---
+// --- RUTE FRONTEND PUBLIK DESA ---
 
 // Rute Homepage
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -70,6 +70,7 @@ Route::get('/produk-desa/{slug}', [ProductController::class, 'show'])->name('pro
 Route::get('/profil/visi', [FrontendProfileController::class, 'visionMission'])->name('profil.visi');
 Route::get('/profil/sejarah', [FrontendProfileController::class, 'history'])->name('profil.sejarah');
 Route::get('/profil/struktur-pemerintahan', [FrontendProfileController::class, 'structure'])->name('profil.struktur');
+Route::get('/profil/geografis', [FrontendProfileController::class, 'geografis'])->name('profil.geografis');
 
 // --- Rute Komentar (Pengiriman) ---
 Route::post('/news/{news}/comments', [CommentController::class, 'store'])->name('comments.store');

@@ -40,9 +40,6 @@
                                         class="px-4 py-2 text-left font-medium text-gray-500 dark:text-gray-300 uppercase">
                                         Nama Program Desa</th>
                                     <th
-                                        class="px-4 py-2 text-left font-medium text-gray-500 dark:text-gray-300 uppercase">
-                                        Deskripsi</th>
-                                    <th
                                         class="px-4 py-2 text-right font-medium text-gray-500 dark:text-gray-300 uppercase">
                                         Aksi</th>
                                 </tr>
@@ -58,9 +55,6 @@
                                             <div class="flex items-center">
                                                 {{ $data->name }}
                                             </div>
-                                        </td>
-                                        <td class="px-4 py-2 whitespace-nowrap text-gray-800 dark:text-gray-100">
-                                            {{ $data->deskripsi }}
                                         </td>
                                         <td class="px-4 py-2 whitespace-nowrap text-right">
                                             <a href="{{ route('admin.program-desa.edit', $data) }}"

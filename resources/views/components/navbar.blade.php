@@ -49,7 +49,7 @@
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sejarah Desa</a>
                         <a href="{{ route('profil.struktur') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Struktur Pemerintahan</a>
-                        <a href="{{ route('profil.struktur') }}"
+                        <a href="{{ route('profil.geografis') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Geografis Desa</a>
                     </div>
                 </div>
