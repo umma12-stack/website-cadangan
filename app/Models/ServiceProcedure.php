@@ -17,6 +17,7 @@ class ServiceProcedure extends Model
         'steps_requirements',
         'category',
         'is_published',
+        'icon',
         'order',
     ];
 

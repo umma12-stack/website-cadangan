@@ -546,6 +546,26 @@
                                 Generator Surat
                             </a>
                         </li>
+                        <li>
+                            <a href="{{ route('admin.surat-online.index') }}"
+                                class="block w-full p-2 rounded-md text-sm
+                                      text-gray-700 dark:text-gray-200
+                                      hover:bg-gray-200 dark:hover:bg-gray-600
+                                      transition-colors duration-150 ease-in-out
+                                      {{ request()->routeIs('admin.surat-online.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                                Surat Online
+                            </a>
+                        </li>
+                         <li>
+                            <a href="{{ route('admin.aduan.index') }}"
+                                class="block w-full p-2 rounded-md text-sm
+                                      text-gray-700 dark:text-gray-200
+                                      hover:bg-gray-200 dark:hover:bg-gray-600
+                                      transition-colors duration-150 ease-in-out
+                                      {{ request()->routeIs('admin.aduan.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                                Aduan
+                            </a>
+                        </li>
                     </ul>
                 </li>
 

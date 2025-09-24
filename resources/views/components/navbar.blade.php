@@ -70,9 +70,11 @@
                         class="absolute top-10 right-0 mt-2 w-max bg-white shadow-lg rounded-md py-4 z-50">
                         <a href="{{ route('service-procedures') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Daftar Layanan</a>
+                        <a href="{{ route('surat-online.index') }}"
+                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Surat Online</a>
                         <a href="{{ route('documents') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dokumen Desa</a>
-                        <a href="{{ route('documents') }}"
+                        <a href="{{ route('aduan.index') }}"
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aduan / Laporan</a>
                     </div>
                 </div>
@@ -82,8 +84,8 @@
                     class="text-white text-base font-semibold hover:text-yellow-200">Potensi</x-nav-link>  --}}
                 <x-nav-link :href="route('news')" :active="request()->routeIs('news')"
                     class="text-white text-base font-semibold hover:text-yellow-200">Berita</x-nav-link>
-                {{--<x-nav-link :href="route('gallery')" :active="request()->routeIs('gallery')"
-                    class="text-white text-base font-semibold hover:text-yellow-200">Galeri</x-nav-link>--}}
+                {{-- <x-nav-link :href="route('gallery')" :active="request()->routeIs('gallery')"
+                    class="text-white text-base font-semibold hover:text-yellow-200">Galeri</x-nav-link> --}}
                 <x-nav-link :href="route('institutions.index')" :active="request()->routeIs('institutions.index')"
                     class="text-white text-base font-semibold hover:text-yellow-200">Lembaga Desa</x-nav-link>
                 <x-nav-link :href="route('products')" :active="request()->routeIs('products')"

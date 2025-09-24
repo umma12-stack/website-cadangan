@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AduanController;
 use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\Admin\DataStatistikController;
 use App\Http\Controllers\Admin\DocumentController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Admin\ProfileContentController;
 use App\Http\Controllers\Admin\ProgramDesaController;
 use App\Http\Controllers\Admin\ServiceProcedureController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SuratOnlineController;
 use App\Http\Controllers\Admin\ThemeSettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VisionMissionController;
@@ -73,4 +75,12 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(fu
     // --- Rute Generator Surat ---
     Route::get('/letter-generator/create', [LetterGeneratorController::class, 'create'])->name('admin.letter-generator.create');
     Route::post('/letter-generator/generate', [LetterGeneratorController::class, 'generate'])->name('admin.letter-generator.generate');
+
+    // --- Rute Surat Online ---
+    Route::resource('surat-online', SuratOnlineController::class)->names('admin.surat-online');
+    Route::put('/surat-online/{suratOnline}/update-status', [SuratOnlineController::class, 'updateStatus'])->name('admin.surat-online.update-status');
+
+    // --- Rute Aduan ---
+    Route::resource('aduan', AduanController::class)->names('admin.aduan');
+    Route::put('/aduan/{aduan}/update-status', [AduanController::class, 'updateStatus'])->name('admin.aduan.update-status');
 });

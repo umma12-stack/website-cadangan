@@ -13,6 +13,8 @@ use App\Http\Controllers\Frontend\NewsController;
 use App\Http\Controllers\Frontend\PotentialController;
 use App\Http\Controllers\Frontend\ProductController;
 use App\Http\Controllers\Frontend\ServiceProcedureController;
+use App\Http\Controllers\Frontend\SuratOnlineController;
+use App\Http\Controllers\Frontend\AduanController;
 
 // --- RUTE FRONTEND PUBLIK DESA ---
 
@@ -80,6 +82,18 @@ Route::post('/news/{news}/comments', [CommentController::class, 'store'])->name(
 // --- Rute Lembaga Desa ---
 Route::get('/lembaga-desa', [InstitutionController::class, 'index'])->name('institutions.index');
 Route::get('/lembaga-desa/{slug}', [InstitutionController::class, 'show'])->name('institutions.show');
+
+// --- Rute Surat Online ---
+Route::get('/surat-online', [SuratOnlineController::class, 'index'])->name('surat-online.index');
+Route::post('/surat-online', [SuratOnlineController::class, 'store'])->name('surat-online.store');
+Route::post('/surat-online/search-status', [SuratOnlineController::class, 'searchStatus'])->name('surat-online.search-status');
+Route::get('/surat-online/status/{id}', [SuratOnlineController::class, 'showStatus'])->name('surat-online.status');
+
+// --- Rute Aduan ---
+Route::get('/aduan', [AduanController::class, 'index'])->name('aduan.index');
+Route::post('/aduan', [AduanController::class, 'store'])->name('aduan.store');
+Route::post('/aduan/search-status', [AduanController::class, 'searchStatus'])->name('aduan.search-status');
+Route::get('/aduan/status/{id}', [AduanController::class, 'showStatus'])->name('aduan.status');
 
 
 // Route::get('/profil/visi-misi', [ProfileController::class, 'visiMisi'])->name('profil.visi');

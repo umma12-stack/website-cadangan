@@ -36,7 +36,7 @@
             <div class="container mx-auto">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {{-- Menu Item 1 --}}
-                    <a href="#"
+                    <a href="{{ route('surat-online.index') }}"
                         class="group flex items-center justify-center p-3 bg-white/20 backdrop-blur-md rounded-lg hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl border border-white/20">
                         <div class="text-center">
                             <svg class="h-6 w-6 text-white mx-auto mb-1 group-hover:scale-110 transition-transform"
@@ -62,7 +62,7 @@
                     </a>
 
                     {{-- Menu Item 3 --}}
-                    <a href="{{ route('news') }}"
+                    <a href="{{ route('aduan.index') }}"
                         class="group flex items-center justify-center p-3 bg-white/20 backdrop-blur-md rounded-lg hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl border border-white/20">
                         <div class="text-center">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -326,60 +326,6 @@
         </div>
     </section>
 
-
-    <section id="potensi" class="py-20 bg-[--color-soft-gray]">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16" data-aos="fade-down">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-accent border-accent inline-block pb-2">
-                    Potensi {{ $villageName->content ?? 'Nama Desa' }}
-                </h2>
-                <div class="w-24 h-1 mx-auto bg-[--color-primary-dark] mt-4"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                @forelse ($potentials as $index => $potential)
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:scale-105 duration-500"
-                        data-aos="fade-up" data-aos-delay="{{ 100 * ($index + 1) }}">
-                        @if ($potential->image)
-                            <img src="{{ Storage::url($potential->image) }}" alt="{{ $potential->title }}"
-                                class="w-full h-48 object-cover">
-                        @else
-                            <div class="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-500">
-                                No Image
-                            </div>
-                        @endif
-
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-[--color-dark-text] mb-3">{{ $potential->title }}
-                            </h3>
-                            <p class="text-gray-600 mb-4">{!! Str::limit($potential->description, 100) !!}</p>
-                            <a href="{{ route('potentials') }}"
-                                class="font-medium inline-flex items-center text-[--color-primary-dark] hover:underline">
-                                Selengkapnya
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 5l7 7-7 7" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                @empty
-                    <p class="col-span-full text-center text-gray-500">Belum ada potensi desa yang ditambahkan.</p>
-                @endforelse
-            </div>
-
-            @if ($potentials->count() > 0)
-                <div class="text-center mt-12">
-                    <a href="{{ route('potentials') }}"
-                        class="inline-block text-white bg-[--color-primary] font-bold py-3 px-8 rounded-full transition duration-300 hover:bg-[--color-primary-dark]">
-                        Lihat Semua Potensi
-                    </a>
-                </div>
-            @endif
-        </div>
-    </section>
-
     <section id="berita-terbaru" class="py-20 bg-white dark:bg-gray-900">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16" data-aos="fade-down">
@@ -432,6 +378,59 @@
                     <a href="{{ route('news') }}"
                         class="inline-block text-white text-sm bg-[--color-primary] font-bold py-3 px-8 rounded-full transition duration-300 hover:bg-[--color-primary-dark]">
                         Lihat Semua Berita
+                    </a>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <section id="potensi" class="py-20 bg-[--color-soft-gray]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-down">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-accent border-accent inline-block pb-2">
+                    Potensi {{ $villageName->content ?? 'Nama Desa' }}
+                </h2>
+                <div class="w-24 h-1 mx-auto bg-[--color-primary-dark] mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                @forelse ($potentials as $index => $potential)
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:scale-105 duration-500"
+                        data-aos="fade-up" data-aos-delay="{{ 100 * ($index + 1) }}">
+                        @if ($potential->image)
+                            <img src="{{ Storage::url($potential->image) }}" alt="{{ $potential->title }}"
+                                class="w-full h-48 object-cover">
+                        @else
+                            <div class="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-500">
+                                No Image
+                            </div>
+                        @endif
+
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-[--color-dark-text] mb-3">{{ $potential->title }}
+                            </h3>
+                            <p class="text-gray-600 mb-4">{!! Str::limit($potential->description, 100) !!}</p>
+                            <a href="{{ route('potentials') }}"
+                                class="font-medium inline-flex items-center text-[--color-primary-dark] hover:underline">
+                                Selengkapnya
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                @empty
+                    <p class="col-span-full text-center text-gray-500">Belum ada potensi desa yang ditambahkan.</p>
+                @endforelse
+            </div>
+
+            @if ($potentials->count() > 0)
+                <div class="text-center mt-12">
+                    <a href="{{ route('potentials') }}"
+                        class="inline-block text-white bg-[--color-primary] font-bold py-3 px-8 rounded-full transition duration-300 hover:bg-[--color-primary-dark]">
+                        Lihat Semua Potensi
                     </a>
                 </div>
             @endif
