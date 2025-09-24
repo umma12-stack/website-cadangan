@@ -29,6 +29,8 @@ class ServiceProcedureController extends Controller
             'Pertanahan',
             'Perizinan',
             'Umum',
+            'Surat',
+            'Aduan',
             'Lain-lain'
         ];
         return view('admin.service_procedures.create', compact('categories'));
@@ -41,11 +43,12 @@ class ServiceProcedureController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255|unique:service_procedures,title',
-            'description' => 'nullable|string|max:500',
+            'description' => 'nullable|string|max:255',
             'steps_requirements' => 'required|string', // Konten detail
             'category' => 'nullable|string|max:255',
             'is_published' => 'nullable|boolean',
             'order' => 'nullable|integer',
+            'icon' => 'nullable|string|max:255',
         ]);
 
         ServiceProcedure::create([
@@ -56,6 +59,7 @@ class ServiceProcedureController extends Controller
             'category' => $request->category,
             'is_published' => $request->boolean('is_published'),
             'order' => $request->order,
+            'icon' => $request->icon
         ]);
 
         return redirect()->route('admin.service-procedures.index')->with('success', 'Prosedur layanan berhasil ditambahkan.');
@@ -71,6 +75,8 @@ class ServiceProcedureController extends Controller
             'Pertanahan',
             'Perizinan',
             'Umum',
+            'Surat',
+            'Aduan',
             'Lain-lain'
         ];
         return view('admin.service_procedures.edit', compact('serviceProcedure', 'categories'));
@@ -83,11 +89,12 @@ class ServiceProcedureController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255|unique:service_procedures,title,' . $serviceProcedure->id,
-            'description' => 'nullable|string|max:500',
+            'description' => 'nullable|string|max:255',
             'steps_requirements' => 'required|string',
             'category' => 'nullable|string|max:255',
             'is_published' => 'nullable|boolean',
             'order' => 'nullable|integer',
+            'icon' => 'nullable|string|max:255'
         ]);
 
         $serviceProcedure->update([
@@ -98,6 +105,8 @@ class ServiceProcedureController extends Controller
             'category' => $request->category,
             'is_published' => $request->boolean('is_published'),
             'order' => $request->order,
+            'icon' => $request->icon,
+
         ]);
 
         return redirect()->route('admin.service-procedures.index')->with('success', 'Prosedur layanan berhasil diperbarui.');

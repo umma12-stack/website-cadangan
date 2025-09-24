@@ -22,12 +22,17 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="description" class="block text-sm font-medium text-gray-700">Deskripsi Singkat
-                                (Opsional)</label>
-                            <textarea name="description" id="description" rows="3"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-desa-skyblue focus:ring focus:ring-desa-skyblue focus:ring-opacity-50">{{ old('description') }}</textarea>
+                            <label for="description"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors">Deskripsi
+                                Prosedur</label>
+                            <textarea name="description" id="deskripsi" rows="3"
+                                class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm
+                                       bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200
+                                       focus:border-desa-skyblue dark:focus:border-blue-500 focus:ring focus:ring-desa-skyblue dark:focus:ring-blue-500 focus:ring-opacity-50
+                                       transition-colors"
+                                placeholder="Contoh: Surat yang menerangkan ">{{ old('description') }}</textarea>
                             @error('description')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                <p class="text-red-500 dark:text-red-400 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -67,6 +72,21 @@
                                 value="{{ old('order') }}">
                             @error('order')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="icon"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors">Icon
+                                CSS Class (Opsional)</label>
+                            <input type="text" name="icon" id="icon"
+                                class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm
+                                       bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200
+                                       focus:border-desa-skyblue dark:focus:border-blue-500 focus:ring focus:ring-desa-skyblue dark:focus:ring-blue-500 focus:ring-opacity-50
+                                       transition-colors"
+                                value="{{ old('icon') }}" placeholder="Contoh: fas fa-users">
+                            @error('icon')
+                                <p class="text-red-500 dark:text-red-400 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
