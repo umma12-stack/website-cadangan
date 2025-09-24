@@ -15,13 +15,18 @@
             <div>
                 <h4 class="text-lg font-semibold mb-3 text-primary">Tautan Cepat</h4>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{{ route('home') }}" class="transition hover:text-primary-dark">Beranda</a></li>
-                    <li><a href="{{ route('profil.visi') }}" class="transition hover:text-primary-dark">Visi & Misi</a>
+                    <li><a href="https://sragenkab.go.id" class="transition hover:text-primary-dark">Website Kab.
+                            Sragen</a></li>
+                    <li><a href="https://ppid.sragenkab.go.id/v2/" class="transition hover:text-primary-dark">PPID Kab.
+                            Sragen</a>
                     </li>
-                    <li><a href="{{ route('potentials') }}" class="transition hover:text-primary-dark">Potensi Desa</a>
+                    <li><a href="https://satudata.sragenkab.go.id/" class="transition hover:text-primary-dark">Satu Data
+                            Kab. Sragen</a>
                     </li>
-                    <li><a href="{{ route('news') }}" class="transition hover:text-primary-dark">Berita</a></li>
-                    <li><a href="{{ route('gallery') }}" class="transition hover:text-primary-dark">Galeri</a></li>
+                    <li><a href="https://dpmd.sragenkab.go.id/" class="transition hover:text-primary-dark">Dinas PMD
+                            Kab. Sragen</a></li>
+                    <li><a href="https://plupuh.sragenkab.go.id/" class="transition hover:text-primary-dark">
+                            Kec. Plupuh Kab. Sragen</a></li>
                 </ul>
             </div>
 
@@ -29,13 +34,14 @@
             <div>
                 <h4 class="text-lg font-semibold mb-3 text-primary">Layanan</h4>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{{ route('online-services') }}" class="transition hover:text-primary-dark">Layanan
+                    <li><a href="{{ route('surat-online.index') }}" class="transition hover:text-primary-dark">Surat
                             Online</a></li>
                     <li><a href="{{ route('service-procedures') }}" class="transition hover:text-primary-dark">Prosedur
                             Layanan</a></li>
                     <li><a href="{{ route('documents') }}" class="transition hover:text-primary-dark">Dokumen Publik</a>
                     </li>
-                    <li><a href="{{ route('login') }}" class="transition hover:text-primary-dark">Login Admin</a></li>
+                    <li><a href="{{ route('aduan.index') }}"
+                            class="transition hover:text-primary-dark">Aduan/Pelaporan</a></li>
                 </ul>
             </div>
 
@@ -111,17 +117,6 @@
                         </a>
                     @endif
 
-                    {{-- TikTok --}}
-                    @if ($socialMediaTiktok && $socialMediaTiktok->content)
-                        <a href="{{ $socialMediaTiktok->content }}" target="_blank"
-                            class="text-gray-900 hover:text-black transition-transform hover:scale-110 duration-200">
-                            <svg class="w-6 h-6 fill-current" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M448,209.8v95.5c-37.1,0-73.1-10.6-104.5-30.5v132.1c0,55.6-45.1,100.6-100.6,100.6h-34.4
-                c-70.5,0-127.5-57-127.5-127.5V240.2c0-70.5,57-127.5,127.5-127.5h34.4v95.3h-34.4c-17.8,0-32.2,14.5-32.2,32.2v140.4
-                c0,17.8,14.5,32.2,32.2,32.2h34.4c17.8,0,32.2-14.5,32.2-32.2V176.4c31.5,19.9,67.4,30.5,104.5,30.5z" />
-                            </svg>
-                        </a>
-                    @endif
                 </div>
             </div>
         </div>
