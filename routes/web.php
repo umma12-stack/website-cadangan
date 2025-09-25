@@ -15,6 +15,7 @@ use App\Http\Controllers\Frontend\ProductController;
 use App\Http\Controllers\Frontend\ServiceProcedureController;
 use App\Http\Controllers\Frontend\SuratOnlineController;
 use App\Http\Controllers\Frontend\AduanController;
+use App\Http\Controllers\Frontend\DataPembangunanController;
 
 // --- RUTE FRONTEND PUBLIK DESA ---
 
@@ -95,6 +96,9 @@ Route::post('/aduan', [AduanController::class, 'store'])->name('aduan.store');
 Route::post('/aduan/search-status', [AduanController::class, 'searchStatus'])->name('aduan.search-status');
 Route::get('/aduan/status/{id}', [AduanController::class, 'showStatus'])->name('aduan.status');
 
+// --- Rute Data Pembangunan ---
+Route::get('/data-pembangunan', [DataPembangunanController::class, 'index'])->name('data-pembangunan.index');
+Route::get('/data-pembangunan/{slug}', [DataPembangunanController::class, 'show'])->name('data-pembangunan.show');
 
 // Route::get('/profil/visi-misi', [ProfileController::class, 'visiMisi'])->name('profil.visi');
 require __DIR__ . '/auth.php';

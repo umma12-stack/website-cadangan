@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\ThemeSettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VisionMissionController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\DataPembangunanController;
 
 // route login
 Route::get('/login', function () {
@@ -83,4 +84,7 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(fu
     // --- Rute Aduan ---
     Route::resource('aduan', AduanController::class)->names('admin.aduan');
     Route::put('/aduan/{aduan}/update-status', [AduanController::class, 'updateStatus'])->name('admin.aduan.update-status');
+
+    // --- Rute Data Pembangunan ---
+    Route::resource('data-pembangunan', DataPembangunanController::class)->names('admin.data-pembangunan');
 });

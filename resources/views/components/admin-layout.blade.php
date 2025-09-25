@@ -376,6 +376,16 @@
                                 Produk Desa
                             </a>
                         </li>
+                         <li>
+                            <a href="{{ route('admin.data-pembangunan.index') }}"
+                                class="block w-full p-2 rounded-md text-sm
+                                      text-gray-700 dark:text-gray-200
+                                      hover:bg-gray-200 dark:hover:bg-gray-600
+                                      transition-colors duration-150 ease-in-out
+                                      {{ request()->routeIs('admin.data-pembangunan.*') ? 'bg-gray-200 dark:bg-gray-600 font-semibold' : '' }}">
+                                Data Pembangunan
+                            </a>
+                        </li>
                         <li>
                             <a href="{{ route('admin.documents.index') }}"
                                 class="block w-full p-2 rounded-md text-sm

@@ -76,7 +76,7 @@
                     </a>
 
                     {{-- Menu Item 4 --}}
-                    <a href="{{ route('gallery') }}"
+                    <a href="{{ route('data-pembangunan.index') }}"
                         class="group flex items-center justify-center p-3 bg-white/20 backdrop-blur-md rounded-lg hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl border border-white/20">
                         <div class="text-center">
                             <svg class="h-6 w-6 text-white mx-auto mb-1 group-hover:scale-110 transition-transform"
@@ -137,7 +137,7 @@
                         $decorativeClass = $decorativeColors[$index % 4];
                     @endphp
 
-                    <a href="{{ route('service-procedures') }}"
+                    <a href=""
                         class="group relative bg-white rounded-2xl shadow-xl hover:shadow-2xl p-6 transition-all duration-300 border-t-4 {{ $borderClass }} hover:-translate-y-1"
                         data-aos="zoom-in" data-aos-delay="{{ 200 + $index * 100 }}">
                         <div class="p-6">
