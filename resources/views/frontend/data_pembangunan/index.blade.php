@@ -21,10 +21,6 @@
                                         <img src="{{ Storage::url($pembangunan->image) }}"
                                             alt="Sampul {{ $pembangunan->title }}"
                                             class="w-full h-48 object-cover rounded-lg shadow-md mb-3 transform hover:scale-105 transition duration-500">
-                                    @elseif ($pembangunan->images->isNotEmpty())
-                                        <img src="{{ Storage::url($pembangunan->images->first()->path) }}"
-                                            alt="Sampul {{ $pembangunan->title }}"
-                                            class="w-full h-48 object-cover rounded-lg shadow-md mb-3 transform hover:scale-105 transition duration-500">
                                     @else
                                         <div
                                             class="w-full h-48 flex items-center justify-center bg-gray-200 text-gray-500 rounded-lg mb-3">
