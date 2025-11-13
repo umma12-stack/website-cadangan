@@ -49,26 +49,26 @@ class SuratOnline extends Model
     public static function getJenisSuratOptions()
     {
         // Cache the result for 60 minutes to reduce database queries
-        return Cache::remember('jenis_surat_options', now()->addHour(), function () {
-            return ServiceProcedure::where('category', 'Surat')
-                ->where('is_published', true)
-                ->orderBy('title')
-                ->pluck('title', 'slug')
-                ->toArray();
-        });
+        //return Cache::remember('jenis_surat_options', now()->addHour(), function () {
+        return ServiceProcedure::where('category', 'Surat')
+            ->where('is_published', true)
+            ->orderBy('title')
+            ->pluck('title', 'slug')
+            ->toArray();
+        //});
     }
 
     public static function getJenisSurat()
     {
         // Cache the result for 60 minutes to reduce database queries
-        return Cache::remember('jenis_surat_options_full', now()->addHour(), function () {
-            return ServiceProcedure::where('category', 'Surat')
-                ->where('is_published', true)
-                ->orderBy('title')
-                ->get(['slug', 'title', 'description', 'icon', 'category'])
-                ->keyBy('slug')
-                ->toArray();
-        });
+        //return Cache::remember('jenis_surat_options_full', now()->addHour(), function () {
+        return ServiceProcedure::where('category', 'Surat')
+            ->where('is_published', true)
+            ->orderBy('title')
+            ->get(['slug', 'title', 'description', 'icon', 'category'])
+            ->keyBy('slug')
+            ->toArray();
+        //});
     }
 
     // // Get icon jenis surat options

@@ -25,6 +25,13 @@
                     Slider</a>
                 <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700">Manajemen Berita</a>
                 <a href="#" class="block py-2 px-3 rounded hover:bg-gray-700">Manajemen Galeri</a>
+                @if (auth()->user()->isAdmin())
+                    <li>
+                        <a href="{{ route('admin.roles.index') }}" class="...">
+                            Manajemen Role
+                        </a>
+                    </li>
+                @endif
             </nav>
         </aside>
 

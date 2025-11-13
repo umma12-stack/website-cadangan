@@ -41,7 +41,16 @@ class DataStatistikController extends Controller
             'is_active' => 'boolean'
         ]);
 
-        DataStatistik::create($request->all());
+        DataStatistik::create([
+            'nama_statistik' => $request->nama_statistik,
+            'jumlah' => $request->jumlah,
+            'satuan' => $request->satuan,
+            'deskripsi' => $request->deskripsi,
+            'icon' => $request->icon,
+            'warna' => $request->warna,
+            'urutan' => $request->urutan,
+            'is_active' => $request->boolean('is_active', false),
+        ]);
 
         return redirect()->route('admin.data-statistik.index')
             ->with('success', 'Data statistik berhasil ditambahkan.');
@@ -79,7 +88,16 @@ class DataStatistikController extends Controller
             'is_active' => 'boolean'
         ]);
 
-        $dataStatistik->update($request->all());
+        $dataStatistik->update([
+            'nama_statistik' => $request->nama_statistik,
+            'jumlah' => $request->jumlah,
+            'satuan' => $request->satuan,
+            'deskripsi' => $request->deskripsi,
+            'icon' => $request->icon,
+            'warna' => $request->warna,
+            'urutan' => $request->urutan,
+            'is_active' => $request->boolean('is_active', false),
+        ]);
 
         return redirect()->route('admin.data-statistik.index')
             ->with('success', 'Data statistik berhasil diperbarui.');

@@ -64,8 +64,15 @@
                                             {{ $user->name }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">
                                             {{ $user->email }}</td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">
-                                            {{ $user->role_name }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span
+                                                class="inline-flex px-2 py-1 text-xs font-semibold rounded-full 
+                                                @if ($user->role === 'admin') bg-red-100 text-red-800
+                                                @elseif($user->role === 'operator') bg-blue-100 text-blue-800
+                                                @else bg-gray-100 text-gray-800 @endif">
+                                                {{ $user->role_name }}
+                                            </span>
+                                        </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">
                                             {{ $user->created_at->format('d M Y H:i') }}
                                         </td>

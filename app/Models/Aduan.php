@@ -49,26 +49,26 @@ class Aduan extends Model
     public static function getJenisAduanOptions()
     {
         // Cache the result for 60 minutes to reduce database queries
-        return Cache::remember('jenis_aduan_options', now()->addHour(), function () {
-            return ServiceProcedure::where('category', 'Aduan')
-                ->where('is_published', true)
-                ->orderBy('title')
-                ->pluck('title', 'slug')
-                ->toArray();
-        });
+        // return Cache::remember('jenis_aduan_options', now()->addHour(), function () {
+        return ServiceProcedure::where('category', 'Aduan')
+            ->where('is_published', true)
+            ->orderBy('title')
+            ->pluck('title', 'slug')
+            ->toArray();
+        //});
     }
 
     public static function getJenisAduan()
     {
         // Cache the result for 60 minutes to reduce database queries
-        return Cache::remember('jenis_aduan_options_full', now()->addHour(), function () {
-            return ServiceProcedure::where('category', 'Aduan')
-                ->where('is_published', true)
-                ->orderBy('title')
-                ->get(['slug', 'title', 'description', 'icon', 'category'])
-                ->keyBy('slug')
-                ->toArray();
-        });
+        //return Cache::remember('jenis_aduan_options_full', now()->addHour(), function () {
+        return ServiceProcedure::where('category', 'Aduan')
+            ->where('is_published', true)
+            ->orderBy('title')
+            ->get(['slug', 'title', 'description', 'icon', 'category'])
+            ->keyBy('slug')
+            ->toArray();
+        //});
     }
 
     // Get status badge class for display

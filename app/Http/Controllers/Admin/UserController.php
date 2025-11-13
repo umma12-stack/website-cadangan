@@ -7,6 +7,7 @@ use App\Models\User; // Import model User
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash; // Untuk hash password
 use Illuminate\Validation\Rule; // Untuk validasi unique pada update
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
@@ -15,6 +16,7 @@ class UserController extends Controller
      */
     public function index()
     {
+
         $users = User::paginate(10); // Ambil semua user dengan paginasi
         return view('admin.users.index', compact('users'));
     }
@@ -24,7 +26,8 @@ class UserController extends Controller
      */
     public function create()
     {
-        $roles = ['admin', 'user']; // Definisikan role yang tersedia
+
+        $roles = User::getRoles(); // Definisikan role yang tersedia
         return view('admin.users.create', compact('roles'));
     }
 
@@ -33,11 +36,12 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-            'role' => ['required', Rule::in(['admin', 'user'])], // Validasi role
+            'password' => ['required', 'string', 'min:12', 'confirmed', new \App\Rules\StrongPassword()],
+            'role' => ['required', Rule::in(array_keys(User::getRoles()))], // Validasi role
         ]);
 
         User::create([
@@ -55,7 +59,8 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        $roles = ['admin', 'user']; // Definisikan role yang tersedia
+
+        $roles = User::getRoles();
         return view('admin.users.edit', compact('user', 'roles'));
     }
 
@@ -64,6 +69,7 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => [
@@ -73,8 +79,8 @@ class UserController extends Controller
                 'max:255',
                 Rule::unique('users')->ignore($user->id), // Abaikan email user saat ini
             ],
-            'password' => 'nullable|string|min:8|confirmed', // Password opsional saat update
-            'role' => ['required', Rule::in(['admin', 'user'])],
+            'password' => ['nullable', 'string', 'min:12', 'confirmed', new \App\Rules\StrongPassword()], // Password opsional saat update
+            'role' => ['required', Rule::in(array_keys(User::getRoles()))],
         ]);
 
         $user->name = $request->name;
@@ -95,6 +101,7 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
+
         // Pencegahan: Admin tidak bisa menghapus dirinya sendiri
         if (auth()->user()->id === $user->id) {
             return redirect()->route('admin.users.index')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');

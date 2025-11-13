@@ -29,10 +29,6 @@
                                         <span
                                             class="text-sm font-semibold text-desa-green mb-1 block">{{ $institution->category ?? 'Umum' }}</span>
                                         <h4 class="text-xl font-bold mb-2 text-dark-text">{{ $institution->name }}</h4>
-                                        <p class="text-gray-700 text-sm mb-4">
-                                            {{ Str::limit($institution->description, 100) }}</p>
-                                        <p class="text-gray-600 text-sm">Ketua: {{ $institution->leader_name ?? '-' }}
-                                        </p>
                                         <span
                                             class="inline-block bg-desa-skyblue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full text-sm mt-4 transition-colors duration-300">Lihat
                                             Detail &rarr;</span>

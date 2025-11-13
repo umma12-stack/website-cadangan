@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers; // Perhatikan namespace ini, tidak di subfolder Admin
 
+use App\Models\Aduan;
 use App\Models\News;
 use App\Models\Product;
 use App\Models\Gallery;
@@ -10,6 +11,8 @@ use App\Models\Event;
 use App\Models\Institution;
 use App\Models\PengajuanSurat;
 use App\Models\Comment;
+use App\Models\Potential;
+use App\Models\SuratOnline;
 use App\Models\Visit;
 use Carbon\Carbon;
 
@@ -32,7 +35,8 @@ class AdminController extends Controller
         $totalInstitutions = Institution::count();
 
         // --- Statistik Layanan & Moderasi ---
-        $pendingServiceRequests = PengajuanSurat::where('status', 'pending')->count();
+        $pendingSuratRequests = SuratOnline::where('status', 'pending')->count();
+        $pendingAduans = Aduan::where('status', 'pending')->count();
         $totalServiceProcedures = \App\Models\ServiceProcedure::count();
         $pendingComments = Comment::where('is_approved', false)->count();
 
@@ -49,6 +53,8 @@ class AdminController extends Controller
         $latestServiceRequests = PengajuanSurat::orderBy('created_at', 'desc')->take(5)->get();
         $latestComments = Comment::where('is_approved', false)->orderBy('created_at', 'desc')->take(5)->with('news')->get();
 
+        $totalPotentials = Potential::count();
+
         return view('admin.dashboard', compact(
             'totalNews',
             'totalProducts',
@@ -56,7 +62,7 @@ class AdminController extends Controller
             'totalDocuments',
             'totalEvents',
             'totalInstitutions',
-            'pendingServiceRequests',
+            'pendingSuratRequests',
             'totalServiceProcedures',
             'pendingComments',
             'latestNews',
@@ -65,7 +71,9 @@ class AdminController extends Controller
             'totalVisits',
             'uniqueVisitors',
             'todayVisits',
-            'todayUniqueVisitors'
+            'todayUniqueVisitors',
+            'totalPotentials',
+            'pendingAduans'
         ));
     }
 }

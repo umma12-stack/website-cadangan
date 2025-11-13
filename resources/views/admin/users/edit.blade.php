@@ -62,10 +62,10 @@
                             <select name="role" id="role"
                                 class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm focus:border-desa-skyblue focus:ring focus:ring-desa-skyblue focus:ring-opacity-50"
                                 required>
-                                @foreach ($roles as $role)
-                                    <option value="{{ $role }}"
-                                        {{ old('role', $user->role) == $role ? 'selected' : '' }}>
-                                        {{ ucfirst($role) }}
+                                @foreach ($roles as $key => $name)
+                                    <option value="{{ $key }}"
+                                        {{ isset($user) && $user->role === $key ? 'selected' : '' }}>
+                                        {{ $name }}
                                     </option>
                                 @endforeach
                             </select>

@@ -76,7 +76,9 @@ Route::get('/profil/struktur-pemerintahan', [FrontendProfileController::class, '
 Route::get('/profil/geografis', [FrontendProfileController::class, 'geografis'])->name('profil.geografis');
 
 // --- Rute Komentar (Pengiriman) ---
-Route::post('/news/{news}/comments', [CommentController::class, 'store'])->name('comments.store');
+Route::post('/news/{news}/comments', [CommentController::class, 'store'])
+    ->name('comments.store')
+    ->middleware('throttle:10,1'); // 10 comments per minute
 
 
 
@@ -86,14 +88,22 @@ Route::get('/lembaga-desa/{slug}', [InstitutionController::class, 'show'])->name
 
 // --- Rute Surat Online ---
 Route::get('/surat-online', [SuratOnlineController::class, 'index'])->name('surat-online.index');
-Route::post('/surat-online', [SuratOnlineController::class, 'store'])->name('surat-online.store');
-Route::post('/surat-online/search-status', [SuratOnlineController::class, 'searchStatus'])->name('surat-online.search-status');
+Route::post('/surat-online', [SuratOnlineController::class, 'store'])
+    ->name('surat-online.store')
+    ->middleware('throttle:5,1'); // 5 submissions per minute
+Route::post('/surat-online/search-status', [SuratOnlineController::class, 'searchStatus'])
+    ->name('surat-online.search-status')
+    ->middleware('throttle:20,1'); // 20 searches per minute
 Route::get('/surat-online/status/{id}', [SuratOnlineController::class, 'showStatus'])->name('surat-online.status');
 
 // --- Rute Aduan ---
 Route::get('/aduan', [AduanController::class, 'index'])->name('aduan.index');
-Route::post('/aduan', [AduanController::class, 'store'])->name('aduan.store');
-Route::post('/aduan/search-status', [AduanController::class, 'searchStatus'])->name('aduan.search-status');
+Route::post('/aduan', [AduanController::class, 'store'])
+    ->name('aduan.store')
+    ->middleware('throttle:3,1'); // 3 submissions per minute
+Route::post('/aduan/search-status', [AduanController::class, 'searchStatus'])
+    ->name('aduan.search-status')
+    ->middleware('throttle:20,1'); // 20 searches per minute
 Route::get('/aduan/status/{id}', [AduanController::class, 'showStatus'])->name('aduan.status');
 
 // --- Rute Data Pembangunan ---

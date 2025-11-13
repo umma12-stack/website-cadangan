@@ -22,13 +22,14 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VisionMissionController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\DataPembangunanController;
+use App\Http\Controllers\Admin\RoleController;
 
-// route login
+// route login with rate limiting
 Route::get('/login', function () {
     return view('auth.login');
-})->name('login');
+})->name('login')->middleware('throttle:6,1');
 
-Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(function () {
+Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::get('/theme', [ThemeSettingController::class, 'edit'])->name('admin.theme.edit');
     Route::post('/theme', [ThemeSettingController::class, 'update'])->name('admin.theme.update');
 
@@ -87,4 +88,15 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'role:admin'])->group(fu
 
     // --- Rute Data Pembangunan ---
     Route::resource('data-pembangunan', DataPembangunanController::class)->names('admin.data-pembangunan');
+
+    // Role Management - Only for Admin
+    Route::middleware('role:manage_users')->group(function () {
+        Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])->names('admin.users');
+        Route::get('/roles', [RoleController::class, 'index'])->name('admin.roles.index');
+        Route::post('/roles/update', [RoleController::class, 'update'])->name('admin.roles.update');
+    });
+
+    Route::middleware('role:manage_news')->resource('news', NewsController::class)->names('admin.news');
+
+    Route::middleware('role:manage_galleries')->resource('galleries', GalleryController::class)->names('admin.galleries');
 });

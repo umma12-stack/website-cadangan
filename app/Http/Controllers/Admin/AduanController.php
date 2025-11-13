@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Aduan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helpers\FileUploadHelper;
 
 class AduanController extends Controller
 {
@@ -26,12 +27,19 @@ class AduanController extends Controller
             $query->where('jenis_aduan', $request->jenis_aduan);
         }
 
-        // Search berdasarkan nama atau NIK
+        // Search berdasarkan nama atau NIK dengan parameter binding yang aman
         if ($request->has('search') && $request->search != '') {
-            $query->where(function($q) use ($request) {
-                $q->where('nama', 'like', '%' . $request->search . '%')
-                  ->orWhere('nik', 'like', '%' . $request->search . '%');
-            });
+            $searchTerm = $request->search;
+            // Sanitize search term - prevent SQL injection
+            $searchTerm = htmlspecialchars(strip_tags($searchTerm), ENT_QUOTES, 'UTF-8');
+            $searchTerm = trim($searchTerm);
+            
+            if (strlen($searchTerm) > 0 && strlen($searchTerm) <= 255) {
+                $query->where(function ($q) use ($searchTerm) {
+                    $q->where('nama', 'like', '%' . $searchTerm . '%')
+                      ->orWhere('nik', 'like', '%' . $searchTerm . '%');
+                });
+            }
         }
 
         $aduan = $query->paginate(15);
@@ -66,11 +74,34 @@ class AduanController extends Controller
             'nomor_aduan' => 'nullable|string|max:255',
         ]);
 
-        $data = $request->all();
+        $data = [
+            'nama' => $request->nama,
+            'nik' => $request->nik,
+            'no_hp' => $request->no_hp,
+            'alamat' => $request->alamat,
+            'jenis_aduan' => $request->jenis_aduan,
+            'isi_aduan' => $request->isi_aduan,
+            'lokasi_kejadian' => $request->lokasi_kejadian,
+            'status' => $request->status,
+            'catatan_admin' => $request->catatan_admin,
+            'nomor_aduan' => $request->nomor_aduan,
+        ];
 
-        // Handle file upload
+        // Handle secure file upload
         if ($request->hasFile('lampiran_pendukung')) {
-            $data['lampiran_pendukung'] = $request->file('lampiran_pendukung')->store('lampiran_pendukung', 'public');
+            $allowedMimes = [
+                'application/pdf',
+                'image/jpeg',
+                'image/jpg',
+                'image/png',
+            ];
+            
+            if (FileUploadHelper::validateFile($request->file('lampiran_pendukung'), $allowedMimes)) {
+                $data['lampiran_pendukung'] = FileUploadHelper::secureUpload(
+                    $request->file('lampiran_pendukung'), 
+                    'lampiran_pendukung'
+                );
+            }
         }
 
         // Set tanggal selesai jika status selesai
@@ -81,7 +112,7 @@ class AduanController extends Controller
         Aduan::create($data);
 
         return redirect()->route('admin.aduan.index')
-                        ->with('success', 'aduan berhasil ditambahkan.');
+            ->with('success', 'aduan berhasil ditambahkan.');
     }
 
     /**
@@ -97,7 +128,7 @@ class AduanController extends Controller
      */
     public function edit(Aduan $aduan)
     {
-        return view('admin.aduan_online.edit', compact('aduan'));
+        return view('admin.aduan.edit', compact('aduan'));
     }
 
     /**
@@ -121,13 +152,24 @@ class AduanController extends Controller
 
         $data = $request->all();
 
-        // Handle file upload
+        // Handle secure file upload
         if ($request->hasFile('lampiran_pendukung')) {
-            // Delete old file if exists
-            if ($aduan->lampiran_pendukung && Storage::disk('public')->exists($aduan->lampiran_pendukung)) {
-                Storage::disk('public')->delete($aduan->lampiran_pendukung);
+            // Delete old file securely
+            FileUploadHelper::secureDelete($aduan->lampiran_pendukung);
+            
+            $allowedMimes = [
+                'application/pdf',
+                'image/jpeg',
+                'image/jpg',
+                'image/png',
+            ];
+            
+            if (FileUploadHelper::validateFile($request->file('lampiran_pendukung'), $allowedMimes)) {
+                $data['lampiran_pendukung'] = FileUploadHelper::secureUpload(
+                    $request->file('lampiran_pendukung'), 
+                    'lampiran_pendukung'
+                );
             }
-            $data['lampiran_pendukung'] = $request->file('lampiran_pendukung')->store('lampiran_pendukung', 'public');
         }
 
         // Set tanggal selesai jika status berubah ke selesai
@@ -143,7 +185,7 @@ class AduanController extends Controller
         $aduan->update($data);
 
         return redirect()->route('admin.aduan.index')
-                        ->with('success', 'aduan berhasil diperbarui.');
+            ->with('success', 'aduan berhasil diperbarui.');
     }
 
     /**
@@ -151,15 +193,13 @@ class AduanController extends Controller
      */
     public function destroy(Aduan $aduan)
     {
-        // Delete file if exists
-        if ($aduan->lampiran_pendukung && Storage::disk('public')->exists($aduan->lampiran_pendukung)) {
-            Storage::disk('public')->delete($aduan->lampiran_pendukung);
-        }
+        // Delete file securely
+        FileUploadHelper::secureDelete($aduan->lampiran_pendukung);
 
         $aduan->delete();
 
         return redirect()->route('admin.aduan.index')
-                        ->with('success', 'aduan berhasil dihapus.');
+            ->with('success', 'aduan berhasil dihapus.');
     }
 
     /**

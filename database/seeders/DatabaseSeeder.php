@@ -22,7 +22,9 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             ServiceProcedureSeeder::class,
             ProfileContentSeeder::class,
-            InstitutionSeeder::class
+            InstitutionSeeder::class,
+            PermissionSeeder::class,
+            RolePermissionSeeder::class,
         ]);
     }
 }

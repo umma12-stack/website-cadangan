@@ -36,7 +36,11 @@ class ProgramDesaController extends Controller
             'urutan' => 'required|integer|min:0'
         ]);
 
-        ProgramDesa::create($request->all());
+        ProgramDesa::create([
+            'name' => $request->name,
+            'deskripsi' => $request->deskripsi,
+            'urutan' => $request->urutan,
+        ]);
 
         return redirect()->route('admin.program-desa.index')
             ->with('success', 'Data statistik berhasil ditambahkan.');
@@ -69,7 +73,11 @@ class ProgramDesaController extends Controller
             'urutan' => 'required|integer|min:0'
         ]);
 
-        $programDesa->update($request->all());
+        $programDesa->update([
+            'name' => $request->name,
+            'deskripsi' => $request->deskripsi,
+            'urutan' => $request->urutan,
+        ]);
 
         return redirect()->route('admin.program-desa.index')
             ->with('success', 'Program Desa berhasil diperbarui.');

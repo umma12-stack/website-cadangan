@@ -24,7 +24,7 @@
                             @if ($category && $category !== 'all')
                                 Produk Kategori {{ $category }}
                             @else
-                                Karya Terbaik Masyarakat Kami
+                                Produk-Produk Badan Usaha Milik Desa
                             @endif
                         </h3>
 
