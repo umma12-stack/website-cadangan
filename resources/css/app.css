@@ -5,6 +5,49 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Browser compatibility fallback for backdrop-blur effects */
+@supports not (backdrop-filter: blur()) {
+    .backdrop-blur-xl,
+    .backdrop-blur-md,
+    .backdrop-blur-sm {
+        background-color: rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: none !important;
+    }
+}
+
+/* Enhanced fallback for browsers with limited backdrop-filter support */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+    .bg-white\/10,
+    .bg-white\/20 {
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        backdrop-filter: none !important;
+    }
+}
+
+/* Fallback for gradient inconsistency between environments */
+@supports not (color: color(display-p3 1 0 0)) {
+    /* Force solid colors for better cross-browser consistency */
+    .bg-gradient-to-r {
+        background: currentColor !important;
+    }
+    
+    /* Specific fallbacks for problematic gradients */
+    .from-purple-500.to-pink-500,
+    .from-green-500.to-blue-500,
+    .from-primary.to-accent {
+        background: var(--fallback-color, #4F46E5) !important;
+    }
+}
+
+/* Ensure CSS variables are properly initialized */
+:root {
+    /* Force specific color values for consistency */
+    --fallback-purple: #9333EA;
+    --fallback-green: #059669;
+    --fallback-blue: #2563EB;
+    --fallback-color: #4F46E5;
+}
 .hero-overlay {
     background: rgba(0, 0, 0, 0.3);
 }

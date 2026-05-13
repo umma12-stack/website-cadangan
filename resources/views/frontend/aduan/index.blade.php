@@ -354,7 +354,11 @@
                         </div>
                     </div>
 
-                    <div class="mt-8 text-center">
+                    <div class="mt-8 text-center flex flex-col items-center justify-center space-y-4">
+                        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                        @if($errors->has('g-recaptcha-response'))
+                            <div class="text-red-500 text-sm mt-1">{{ $errors->first('g-recaptcha-response') }}</div>
+                        @endif
                         <button type="submit"
                             class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
                             KIRIM ADUAN
@@ -364,4 +368,7 @@
             </div>
         </section>
     </div>
+    
+    <!-- Tambahkan skrip reCAPTCHA di sini -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </x-app-layout>

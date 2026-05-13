@@ -116,7 +116,7 @@ class RoleMiddleware
             $cacheKey = "role_permissions_{$user->role}";
             
             $userPermissions = cache()->remember($cacheKey, now()->addMinutes(30), function () use ($user) {
-                return RolePermission::where('role', $user->role)->pluck('permission')->toArray();
+                return RolePermission::getPermissionsByRole($user->role);
             });
             
             return in_array($permission, $userPermissions);

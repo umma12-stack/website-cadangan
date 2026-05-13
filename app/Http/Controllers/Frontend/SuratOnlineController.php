@@ -31,6 +31,7 @@ class SuratOnlineController extends Controller
             'jenis_surat' => 'required|string',
             'keperluan' => 'required|string',
             'file_persyaratan' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'g-recaptcha-response' => ['required', new \App\Rules\Recaptcha()],
         ]);
 
         $data = $request->all();

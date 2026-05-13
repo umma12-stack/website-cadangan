@@ -25,6 +25,8 @@ class RolePermissionSeeder extends Seeder
         // Operator gets limited permissions (read-only and some management)
         $operatorPermissions = [
             'view_dashboard',
+            'manage_news',
+            'manage_galleries',
             'manage_comments',
             'manage_surat_online',
             'manage_aduan',

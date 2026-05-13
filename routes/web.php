@@ -16,7 +16,7 @@ use App\Http\Controllers\Frontend\ServiceProcedureController;
 use App\Http\Controllers\Frontend\SuratOnlineController;
 use App\Http\Controllers\Frontend\AduanController;
 use App\Http\Controllers\Frontend\DataPembangunanController;
-
+use Illuminate\Support\Facades\Artisan;
 // --- RUTE FRONTEND PUBLIK DESA ---
 
 // Rute Homepage
@@ -80,22 +80,21 @@ Route::post('/news/{news}/comments', [CommentController::class, 'store'])
     ->name('comments.store')
     ->middleware('throttle:10,1'); // 10 comments per minute
 
-
-
 // --- Rute Lembaga Desa ---
 Route::get('/lembaga-desa', [InstitutionController::class, 'index'])->name('institutions.index');
 Route::get('/lembaga-desa/{slug}', [InstitutionController::class, 'show'])->name('institutions.show');
 
-// --- Rute Surat Online ---
-Route::get('/surat-online', [SuratOnlineController::class, 'index'])->name('surat-online.index');
-Route::post('/surat-online', [SuratOnlineController::class, 'store'])
-    ->name('surat-online.store')
-    ->middleware('throttle:5,1'); // 5 submissions per minute
-Route::post('/surat-online/search-status', [SuratOnlineController::class, 'searchStatus'])
-    ->name('surat-online.search-status')
-    ->middleware('throttle:20,1'); // 20 searches per minute
-Route::get('/surat-online/status/{id}', [SuratOnlineController::class, 'showStatus'])->name('surat-online.status');
-
+Route::middleware(['auth', 'verified'])->group(function () {
+    // --- Rute Surat Online ---
+    Route::get('/surat-online', [SuratOnlineController::class, 'index'])->name('surat-online.index');
+    Route::post('/surat-online', [SuratOnlineController::class, 'store'])
+        ->name('surat-online.store')
+        ->middleware('throttle:5,1'); // 5 submissions per minute
+    Route::post('/surat-online/search-status', [SuratOnlineController::class, 'searchStatus'])
+        ->name('surat-online.search-status')
+        ->middleware('throttle:20,1'); // 20 searches per minute
+    Route::get('/surat-online/status/{id}', [SuratOnlineController::class, 'showStatus'])->name('surat-online.status');
+});
 // --- Rute Aduan ---
 Route::get('/aduan', [AduanController::class, 'index'])->name('aduan.index');
 Route::post('/aduan', [AduanController::class, 'store'])
@@ -109,6 +108,20 @@ Route::get('/aduan/status/{id}', [AduanController::class, 'showStatus'])->name('
 // --- Rute Data Pembangunan ---
 Route::get('/data-pembangunan', [DataPembangunanController::class, 'index'])->name('data-pembangunan.index');
 Route::get('/data-pembangunan/{slug}', [DataPembangunanController::class, 'show'])->name('data-pembangunan.show');
+
+// Tambahkan ini sementara di routes/web.php
+Route::get('/clear-config-desa', function () {
+    // Menjalankan php artisan config:clear
+    Artisan::call('config:clear');
+
+    // Opsional: jalankan cache sekalian agar performa stabil di hosting
+    Artisan::call('config:cache');
+
+    Artisan::call('cache:clear');
+
+
+    return "Konfigurasi Website Desa berhasil dibersihkan dan diperbarui!";
+});
 
 // Route::get('/profil/visi-misi', [ProfileController::class, 'visiMisi'])->name('profil.visi');
 require __DIR__ . '/auth.php';

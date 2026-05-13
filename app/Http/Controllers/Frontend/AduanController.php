@@ -32,6 +32,7 @@ class AduanController extends Controller
             'isi_aduan' => 'required|string',
             'lokasi_kejadian' => 'nullable|string',
             'lampiran_pendukung' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'g-recaptcha-response' => ['required', new \App\Rules\Recaptcha()],
         ]);
 
         $data = $request->all();

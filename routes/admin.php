@@ -41,12 +41,8 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::get('/vision-mission', [VisionMissionController::class, 'index'])->name('admin.vision-mission.index');
     Route::get('/vision-mission/edit', [VisionMissionController::class, 'edit'])->name('admin.vision-mission.edit');
     Route::put('/vision-mission', [VisionMissionController::class, 'update'])->name('admin.vision-mission.update');
-    // --- Rute Berita ---
-    Route::resource('news', NewsController::class)->names('admin.news');
     // --- Rute Potensi Desa ---
     Route::resource('potentials', PotentialController::class)->names('admin.potentials');
-    // --- Rute Galeri ---
-    Route::resource('galleries', GalleryController::class)->names('admin.galleries');
     // Rute khusus untuk menghapus gambar individu dari galeri
     Route::delete('gallery-images/{image}', [GalleryController::class, 'deleteImage'])->name('admin.galleries.delete-image');
     // --- Rute Prosedur Layanan ---
