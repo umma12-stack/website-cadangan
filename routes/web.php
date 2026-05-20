@@ -123,6 +123,15 @@ Route::get('/clear-config-desa', function () {
     return "Konfigurasi Website Desa berhasil dibersihkan dan diperbarui!";
 });
 
+Route::get('/symlink', function () {
+    // Karena kita tidak memisahkan folder, jalurnya lebih sederhana:
+    $targetFolder = __DIR__ . '/../storage/app/public';
+    $linkFolder = __DIR__ . '/../public/storage';
+
+    symlink($targetFolder, $linkFolder);
+    return 'Symlink berhasil dibuat!';
+});
+
 // Route::get('/profil/visi-misi', [ProfileController::class, 'visiMisi'])->name('profil.visi');
 require __DIR__ . '/auth.php';
 require __DIR__ . '/admin.php';
