@@ -119,6 +119,7 @@ Route::get('/clear-config-desa', function () {
 
     Artisan::call('cache:clear');
 
+    Artisan::call('optimize:clear');
 
     return "Konfigurasi Website Desa berhasil dibersihkan dan diperbarui!";
 });

@@ -19,6 +19,7 @@ services:
             IGNITION_LOCAL_SITES_PATH: "${PWD}"
         volumes:
             - ".:/var/www/html"
+            - '../website_desa_dropzone:/var/www/desa_release'
         networks:
             - sail
         depends_on:
