@@ -60,7 +60,7 @@ class ProfileContentSeeder extends Seeder
             ['key' => 'visi'],
             [
                 'title' => 'Visi Desa',
-                'content' => '<p>Mewujudkan Desa yang mandiri, sejahtera, dan berbudaya, dengan mengedepankan potensi lokal dan partisipasi aktif masyarakat.</p>',
+                'content' => '<p>Mewujudkan Desa yang maju</p>',
                 'type' => 'richtext',
                 'is_published' => true,
             ]
@@ -82,7 +82,7 @@ class ProfileContentSeeder extends Seeder
             ['key' => 'sejarah'],
             [
                 'title' => 'Sejarah Desa',
-                'content' => '<p>Desa memiliki sejarah panjang yang berakar pada masa lampau, dimulai dari pemukiman awal yang didirikan oleh para leluhur yang mencari lahan subur di tepi sungai. Nama "" sendiri diyakini berasal dari kata kuno yang berarti "tempat berkumpulnya para petani". Sejak awal berdirinya, desa ini dikenal sebagai lumbung pangan dan pusat kerajinan tangan tradisional.</p><p>Pada masa penjajahan, Desa  menjadi salah satu basis perjuangan rakyat. Banyak pahlawan lokal yang lahir dari desa ini, berjuang mempertahankan tanah air. Setelah kemerdekaan, Desa  terus berkembang menjadi desa yang makmur, dengan tetap menjaga nilai-nilai luhur nenek moyang.</p>',
+                'content' => '<p>Desa memiliki sejarah panjang.</p>',
                 'type' => 'richtext',
                 'is_published' => true,
             ]
@@ -118,18 +118,18 @@ class ProfileContentSeeder extends Seeder
                     
                     <h3>C. Kewilayahan (Kepala Dusun / Kepala Wilayah)</h3>
                     <ul>
-                        <li><strong>Kepala Dusun I (Dusun Mawar):</strong> ' . $faker->name() . '</li>
-                        <li><strong>Kepala Dusun II (Dusun Melati):</strong> ' . $faker->name() . '</li>
-                        <li><strong>Kepala Dusun III (Dusun Anggrek):</strong> ' . $faker->name() . '</li>
+                        <li><strong>Kepala Dusun I:</strong> ' . $faker->name() . '</li>
+                        <li><strong>Kepala Dusun II:</strong> ' . $faker->name() . '</li>
+                        <li><strong>Kepala Dusun III:</strong> ' . $faker->name() . '</li>
                     </ul>
 
                     <h3>D. Rukun Tetangga (Contoh)</h3>
                     <p>Desa  memiliki [Jumlah RT: ' . $faker->numberBetween(10, 20) . '] Rukun Tetangga yang tersebar di seluruh wilayah dusun.</p>
                     <p>Berikut adalah beberapa contoh Ketua RT:</p>
                     <ul>
-                        <li><strong>Ketua RT 001/RW 001 (Dusun Mawar):</strong> ' . $faker->name() . '</li>
-                        <li><strong>Ketua RT 002/RW 001 (Dusun Mawar):</strong> ' . $faker->name() . '</li>
-                        <li><strong>Ketua RT 001/RW 002 (Dusun Melati):</strong> ' . $faker->name() . '</li>
+                        <li><strong>Ketua RT 001/RW 001:</strong> ' . $faker->name() . '</li>
+                        <li><strong>Ketua RT 002/RW 001:</strong> ' . $faker->name() . '</li>
+                        <li><strong>Ketua RT 001/RW 002:</strong> ' . $faker->name() . '</li>
                     </ul>
                     <p>Untuk daftar lengkap Ketua RT dan RW, silakan hubungi Kantor Desa.</p>
                 ',
@@ -143,7 +143,7 @@ class ProfileContentSeeder extends Seeder
             ['key' => 'sekilas_desa'],
             [
                 'title' => 'Sekilas Desa',
-                'content' => '<p>Desa  adalah sebuah permata tersembunyi yang kaya akan tradisi, keindahan alam, dan keramahan penduduknya. Kami mengundang Anda untuk menjelajahi potensi pertanian organik kami, keunikan UMKM lokal, serta pesona wisata alam yang menyejukkan jiwa. Mari bersama membangun Desa  yang mandiri, sejahtera, dan lestari.</p>',
+                'content' => '<p>Desa adalah</p>',
                 'type' => 'richtext',
                 'is_published' => true,
             ]
@@ -154,7 +154,7 @@ class ProfileContentSeeder extends Seeder
             ['key' => 'contact_address'],
             [
                 'title' => 'Alamat Kantor Desa',
-                'content' => 'Jl. Raya Desa  No. 123, Kecamatan Sejahtera, Kabupaten Harmoni, Jawa Barat 43211',
+                'content' => 'Jl. Raya ',
                 'type' => 'text',
                 'is_published' => true,
             ]
@@ -203,7 +203,7 @@ class ProfileContentSeeder extends Seeder
             ['key' => 'footer_about'],
             [
                 'title' => 'Teks Tentang Desa di Footer',
-                'content' => 'Desa  adalah komunitas yang kaya budaya dan potensi alam, berkomitmen membangun desa yang mandiri, sejahtera, dan lestari dengan partisipasi masyarakat aktif.',
+                'content' => 'Desa  ',
                 'type' => 'text',
                 'is_published' => true,
             ]

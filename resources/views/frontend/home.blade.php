@@ -1,6 +1,5 @@
 <x-app-layout>
     @php
-        // Siapkan data untuk hero slider (untuk Alpine)
         $heroSlides = $sliders->map(function ($s) {
             return [
                 'image' => $s->image ? \Illuminate\Support\Facades\Storage::url($s->image) : null,
@@ -9,28 +8,22 @@
             ];
         });
 
-        // Avatar & nama kepala desa
         $avatarPath = $avatarKepalaDesa->content ?? 'images/logo.png';
         $namaKades = $namaKepalaDesa->content ?? 'Kepala Desa';
         $periodeKades = $periodeKepalaDesa->content ?? '2025 - 2029';
-
-        // Nama desa
         $villageTitle = $villageName->content ?? 'Nama Desa';
 
-        // Phone (untuk tel: dan WA)
         $cleanPhoneNumber = null;
         if ($contactPhone && $contactPhone->content) {
             $cleanPhoneNumber = preg_replace('/[^0-9+]/', '', $contactPhone->content);
         }
     @endphp
 
-    {{-- WRAPPER UTAMA LIGHT MODE --}}
-    <div class="bg-slate-100 text-slate-800">
-
+    <div class="bg-slate-50 text-slate-800">
         {{-- ======================================================
-            HERO + SLIDER (LIGHT MODE)
+            HERO (REVAMP)
         ======================================================= --}}
-        <section id="hero" class="relative overflow-hidden min-h-[80vh] flex items-center" x-data="{
+        <section id="hero" class="relative overflow-hidden" x-data="{
             active: 0,
             slides: {{ $heroSlides->toJson() }},
             next() { if (this.slides.length) this.active = (this.active + 1) % this.slides.length },
@@ -38,68 +31,70 @@
         }"
             x-init="if (slides.length > 1) { setInterval(() => next(), 7000); }">
 
-            {{-- Background --}}
             <div class="absolute inset-0">
                 <template x-if="slides.length">
                     <div class="w-full h-full bg-cover bg-center transition-all duration-700"
                         :style="slides[active].image ? `background-image:url('${slides[active].image}')` : ''">
                     </div>
                 </template>
-
                 <template x-if="!slides.length">
-                    <div class="w-full h-full bg-gradient-to-br from-slate-50 via-slate-100 to-slate-50"></div>
+                    <div class="w-full h-full bg-[radial-gradient(circle_at_top,rgba(14,116,144,0.12),transparent_55%),linear-gradient(180deg,#f8fafc,#eef2f7)]">
+                    </div>
                 </template>
-
-                {{-- Overlay lebih terang --}}
-                <div class="absolute inset-0 bg-gradient-to-t from-white/70 via-white/50 to-white/10"></div>
+                <div class="absolute inset-0 bg-gradient-to-br from-white/85 via-white/70 to-white/30"></div>
+                <div class="absolute -top-20 -right-32 h-80 w-80 rounded-full bg-emerald-200/30 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-sky-200/40 blur-3xl"></div>
             </div>
 
-            {{-- Content --}}
-            <div class="relative z-10 w-full">
-                <div
-                    class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col md:flex-row gap-10 items-center">
-                    {{-- Left: Text --}}
-                    <div class="flex-1 space-y-6" data-aos="fade-right">
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
+                <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+                    <div class="space-y-6" data-aos="fade-right">
                         <div
-                            class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full text-xs md:text-sm text-emerald-700">
+                            class="inline-flex items-center gap-2 bg-white/80 border border-emerald-100 px-4 py-1.5 rounded-full text-xs md:text-sm text-emerald-700 shadow-sm">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Portal Resmi {{ $villageTitle }}</span>
+                            Portal Resmi {{ $villageTitle }}
                         </div>
 
                         <h1 class="text-3xl md:text-5xl lg:text-6xl font-semibold leading-tight text-slate-900"
-                            x-text="slides.length && slides[active].description 
-                            ? slides[active].title 
-                            : 'Selamat Datang di Desa, '">
-                            {{-- Selamat Datang di --}}
-                            {{-- <span class="text-emerald-600">{{ $villageTitle }}</span> --}}
+                            x-text="slides.length && slides[active].title ? slides[active].title : 'Ruang Layanan Digital Desa'">
                         </h1>
 
-
                         <p class="text-sm md:text-base text-slate-600 max-w-xl"
-                            x-text="slides.length && slides[active].description 
-        ? slides[active].description 
-        : 'Akses informasi, pelayanan administrasi, dan program desa dalam satu platform terpadu. Transparan, cepat, dan mudah diakses oleh seluruh warga.'">
+                            x-text="slides.length && slides[active].description
+        ? slides[active].description
+        : 'Akses informasi, layanan administrasi, hingga program pembangunan dalam satu platform yang transparan, cepat, dan mudah diakses.'">
                         </p>
 
-                        {{-- CTA --}}
                         <div class="flex flex-wrap gap-3">
                             <a href="{{ route('surat-online.index') }}"
-                                class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium bg-primary hover:bg-primary-700 text-white shadow-lg shadow-primary-300/40 transition-all">
+                                class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium bg-primary hover:bg-primary-700 text-white shadow-lg shadow-primary-300/40 transition-all">
                                 Ajukan Surat Online
                                 <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                             </a>
                             <a href="{{ route('service-procedures') }}"
-                                class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition-all">
-                                Jelajahi Layanan Desa
+                                class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition-all">
+                                Lihat Prosedur Layanan
                             </a>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+                            <div class="flex items-center gap-2 bg-white/70 border border-slate-200 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-shield-check text-emerald-600"></i>
+                                Data transparan & terverifikasi
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/70 border border-slate-200 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-bolt text-amber-600"></i>
+                                Pelayanan lebih cepat
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/70 border border-slate-200 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-people-group text-sky-600"></i>
+                                Akses untuk semua warga
+                            </div>
                         </div>
                     </div>
 
-                    {{-- Right: Info Card --}}
-                    <div class="w-full md:w-80 lg:w-96" data-aos="fade-left">
-                        <div
-                            class="bg-white/90 backdrop-blur-xl rounded-2xl border border-slate-200 p-5 shadow-xl space-y-5">
-                            {{-- Kepala Desa --}}
+                    <div class="space-y-6" data-aos="fade-left">
+                        <div class="bg-white/90 backdrop-blur-xl rounded-2xl border border-slate-200 p-6 shadow-xl">
                             <div class="flex items-center gap-4">
                                 <div
                                     class="w-14 h-14 rounded-full overflow-hidden border-2 border-primary-400 bg-slate-100">
@@ -109,28 +104,49 @@
                                 <div>
                                     <p class="text-[11px] text-slate-400 uppercase tracking-widest">Sambutan</p>
                                     <h3 class="text-sm font-semibold text-slate-900">{{ $namaKades }}</h3>
-                                    <p class="text-[11px] text-slate-500">Kepala Desa {{ $villageTitle }}</p>
+                                    <p class="text-[11px] text-slate-500">Kepala  {{ $villageTitle }}</p>
                                     <p class="text-[11px] text-slate-500">Periode: {{ $periodeKades }}</p>
                                 </div>
                             </div>
-
-                            {{-- Sekilas Desa --}}
-                            <div class="text-xs text-slate-600 space-y-2 max-h-40 overflow-y-auto custom-scroll">
+                            <div class="text-xs text-slate-600 space-y-2 max-h-40 overflow-y-auto custom-scroll mt-4">
                                 {!! $sekilasDesa->content ??
                                     '<p>Puji syukur kita panjatkan ke hadirat Tuhan Yang Maha Esa sehingga portal resmi desa ini dapat hadir sebagai jembatan informasi dan layanan bagi seluruh warga.</p>' !!}
                             </div>
-
-
-                            <p class="text-[11px] text-slate-500 border-t border-slate-200 pt-3">
+                            <p class="text-[11px] text-slate-500 border-t border-slate-200 pt-3 mt-4">
                                 Jam layanan kantor: <span class="font-semibold text-slate-800">Senin–Jumat, 08.00–15.00
                                     WIB</span>
                             </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                            <p class="text-[11px] text-slate-400 uppercase tracking-widest mb-2">Akses cepat</p>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <a href="{{ route('aduan.index') }}"
+                                    class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 hover:border-primary-300 hover:bg-primary-50 transition-all">
+                                    <i class="fa-solid fa-comments text-primary"></i>
+                                    Pengaduan
+                                </a>
+                                <a href="{{ route('data-pembangunan.index') }}"
+                                    class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 hover:border-primary-300 hover:bg-primary-50 transition-all">
+                                    <i class="fa-solid fa-database text-primary"></i>
+                                    Data Pembangunan
+                                </a>
+                                <a href="{{ route('news') }}"
+                                    class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 hover:border-primary-300 hover:bg-primary-50 transition-all">
+                                    <i class="fa-solid fa-newspaper text-primary"></i>
+                                    Berita Desa
+                                </a>
+                                <a href="{{ route('gallery') }}"
+                                    class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 hover:border-primary-300 hover:bg-primary-50 transition-all">
+                                    <i class="fa-solid fa-images text-primary"></i>
+                                    Galeri
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {{-- Slider nav (jika lebih dari 1) --}}
             <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3" x-show="slides.length > 1">
                 <button @click="prev"
                     class="w-8 h-8 rounded-full bg-white/80 hover:bg-white shadow flex items-center justify-center text-xs text-slate-700 border border-slate-200">
@@ -150,48 +166,102 @@
         </section>
 
         {{-- ======================================================
-            QUICK ACTIONS (LIGHT MODE)
+            LAYANAN CEPAT
         ======================================================= --}}
-        <section id="akses-cepat" class="bg-slate-50 border-t border-slate-200">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" data-aos="fade-up">
-                    <a href="{{ route('surat-online.index') }}"
-                        class="group flex flex-col items-center justify-center rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary-300 p-4 text-center transition-all shadow-sm hover:shadow-md">
-                        <i
-                            class="fa-solid fa-file-signature text-lg mb-2 text-primary group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs md:text-sm font-medium text-slate-800">Pengajuan Surat</span>
-                        <span class="mt-1 text-[11px] text-slate-500">Ajukan berbagai jenis surat secara online.</span>
-                    </a>
-
+        <section id="akses-cepat" class="bg-white border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-400">Layanan</p>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">Akses Layanan Utama</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Mulai dari administrasi hingga aspirasi warga, semua bisa diakses di sini.
+                        </p>
+                    </div>
                     <a href="{{ route('service-procedures') }}"
-                        class="group flex flex-col items-center justify-center rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary-300 p-4 text-center transition-all shadow-sm hover:shadow-md">
-                        <i
-                            class="fa-solid fa-list-check text-lg mb-2 text-primary group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs md:text-sm font-medium text-slate-800">Prosedur Layanan</span>
-                        <span class="mt-1 text-[11px] text-slate-500">Lihat alur & persyaratan layanan.</span>
+                        class="inline-flex items-center text-sm text-primary hover:text-primary-800">
+                        Lihat semua layanan
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                     </a>
+                </div>
 
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-aos="fade-up">
+                    <a href="{{ route('surat-online.index') }}"
+                        class="group rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-primary-300 p-5 transition-all shadow-sm hover:shadow-md">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-primary-50 border border-primary-200 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-900 mb-1">Pengajuan Surat</h3>
+                        <p class="text-xs text-slate-600">Ajukan berbagai jenis surat secara online.</p>
+                    </a>
+                    <a href="{{ route('service-procedures') }}"
+                        class="group rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-primary-300 p-5 transition-all shadow-sm hover:shadow-md">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-primary-50 border border-primary-200 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-900 mb-1">Prosedur Layanan</h3>
+                        <p class="text-xs text-slate-600">Alur dan persyaratan pelayanan desa.</p>
+                    </a>
                     <a href="{{ route('aduan.index') }}"
-                        class="group flex flex-col items-center justify-center rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary-300 p-4 text-center transition-all shadow-sm hover:shadow-md">
-                        <i
-                            class="fa-solid fa-comments text-lg mb-2 text-primary group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs md:text-sm font-medium text-slate-800">Pengaduan Warga</span>
-                        <span class="mt-1 text-[11px] text-slate-500">Sampaikan aspirasi & keluhan Anda.</span>
+                        class="group rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-primary-300 p-5 transition-all shadow-sm hover:shadow-md">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-primary-50 border border-primary-200 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-900 mb-1">Pengaduan Warga</h3>
+                        <p class="text-xs text-slate-600">Sampaikan aspirasi dan keluhan Anda.</p>
                     </a>
-
                     <a href="{{ route('data-pembangunan.index') }}"
-                        class="group flex flex-col items-center justify-center rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-primary-300 p-4 text-center transition-all shadow-sm hover:shadow-md">
-                        <i
-                            class="fa-solid fa-database text-lg mb-2 text-primary group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs md:text-sm font-medium text-slate-800">Data Pembangunan</span>
-                        <span class="mt-1 text-[11px] text-slate-500">Informasi program & pembangunan desa.</span>
+                        class="group rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-primary-300 p-5 transition-all shadow-sm hover:shadow-md">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-primary-50 border border-primary-200 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-900 mb-1">Data Pembangunan</h3>
+                        <p class="text-xs text-slate-600">Ikuti progres dan program desa.</p>
                     </a>
                 </div>
             </div>
         </section>
 
         {{-- ======================================================
-            STATISTIK DESA (LIGHT)
+            ALUR LAYANAN
+        ======================================================= --}}
+        <section id="alur-layanan" class="bg-slate-50 border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-400">Panduan</p>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">Langkah Layanan Digital</h2>
+                        <p class="text-sm text-slate-600 mt-2">
+                            Proses yang ringkas dan transparan agar warga dapat mengakses layanan dengan nyaman.
+                        </p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4" data-aos="fade-left">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                            <div class="text-xs text-slate-400 uppercase tracking-widest mb-2">Langkah 01</div>
+                            <h3 class="text-sm font-semibold text-slate-900 mb-1">Isi Permohonan</h3>
+                            <p class="text-xs text-slate-600">Lengkapi data dan unggah dokumen yang dibutuhkan.</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                            <div class="text-xs text-slate-400 uppercase tracking-widest mb-2">Langkah 02</div>
+                            <h3 class="text-sm font-semibold text-slate-900 mb-1">Verifikasi</h3>
+                            <p class="text-xs text-slate-600">Petugas memeriksa kelengkapan dan validasi data.</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                            <div class="text-xs text-slate-400 uppercase tracking-widest mb-2">Langkah 03</div>
+                            <h3 class="text-sm font-semibold text-slate-900 mb-1">Dokumen Siap</h3>
+                            <p class="text-xs text-slate-600">Notifikasi dikirim saat dokumen dapat diambil.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ======================================================
+            STATISTIK DESA
         ======================================================= --}}
         <section id="statistik" class="bg-white py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -220,14 +290,14 @@
                                         'text' => 'text-emerald-600',
                                     ],
                                     [
-                                        'bg' => 'from-violet-50 to-violet-100',
-                                        'accent' => 'bg-violet-500',
-                                        'text' => 'text-violet-600',
+                                        'bg' => 'from-amber-50 to-amber-100',
+                                        'accent' => 'bg-amber-500',
+                                        'text' => 'text-amber-600',
                                     ],
                                     [
-                                        'bg' => 'from-orange-50 to-orange-100',
-                                        'accent' => 'bg-orange-500',
-                                        'text' => 'text-orange-600',
+                                        'bg' => 'from-sky-50 to-sky-100',
+                                        'accent' => 'bg-sky-500',
+                                        'text' => 'text-sky-600',
                                     ],
                                 ];
                                 $scheme = $colorSchemes[$index % count($colorSchemes)];
@@ -278,7 +348,7 @@
         </section>
 
         {{-- ======================================================
-            PROGRAM DESA (LIGHT)
+            PROGRAM DESA
         ======================================================= --}}
         <section id="program-desa" class="bg-slate-50 py-16 border-y border-slate-200">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -317,7 +387,7 @@
         </section>
 
         {{-- ======================================================
-            POTENSI DESA (LIGHT)
+            POTENSI DESA
         ======================================================= --}}
         <section id="potensi" class="bg-white py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -375,7 +445,7 @@
         </section>
 
         {{-- ======================================================
-            BERITA & PENGUMUMAN (LIGHT)
+            BERITA & PENGUMUMAN
         ======================================================= --}}
         <section id="berita" class="bg-slate-50 py-16 border-y border-slate-200">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -437,7 +507,7 @@
         </section>
 
         {{-- ======================================================
-            GALERI (LIGHT)
+            GALERI
         ======================================================= --}}
         <section id="galeri" class="bg-white py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -502,11 +572,39 @@
         </section>
 
         {{-- ======================================================
-            KONTAK & LOKASI (LIGHT)
+            CTA BAND
+        ======================================================= --}}
+        <section class="bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid md:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300">Partisipasi Warga</p>
+                        <h2 class="text-2xl md:text-3xl font-semibold mt-2">Bangun desa melalui kolaborasi</h2>
+                        <p class="text-sm text-slate-300 mt-2">
+                            Sampaikan aspirasi, cari informasi layanan, atau ikuti program desa untuk kesejahteraan
+                            bersama.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 md:justify-end">
+                        <a href="{{ route('aduan.index') }}"
+                            class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium bg-emerald-500 hover:bg-emerald-400 text-slate-900 transition-all">
+                            Kirim Aspirasi
+                            <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                        <a href="{{ route('news') }}"
+                            class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium border border-slate-500 hover:border-white text-white transition-all">
+                            Update Berita Desa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ======================================================
+            KONTAK & LOKASI
         ======================================================= --}}
         <section id="kontak" class="bg-slate-50 py-16 border-t border-slate-200">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-start">
-                {{-- Map --}}
                 <div data-aos="fade-right">
                     <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden h-72 md:h-80 shadow-sm">
                         @if ($googleMapsEmbedUrl)
@@ -522,7 +620,6 @@
                     </div>
                 </div>
 
-                {{-- Contact Info --}}
                 <div data-aos="fade-left" class="space-y-5">
                     <div>
                         <h2 class="text-2xl md:text-3xl font-semibold text-slate-900 mb-2">Kontak & Lokasi</h2>
@@ -532,7 +629,6 @@
                     </div>
 
                     <div class="space-y-4 text-sm text-slate-700">
-                        {{-- Alamat --}}
                         <div class="flex items-start gap-3">
                             <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
                             <div>
@@ -547,7 +643,6 @@
                             </div>
                         </div>
 
-                        {{-- Email --}}
                         <div class="flex items-start gap-3">
                             <i class="fa-solid fa-envelope mt-1 text-primary"></i>
                             <div>
@@ -565,7 +660,6 @@
                             </div>
                         </div>
 
-                        {{-- Telepon --}}
                         <div class="flex items-start gap-3">
                             <i class="fa-solid fa-phone mt-1 text-primary"></i>
                             <div>
@@ -586,7 +680,6 @@
                         </div>
                     </div>
 
-                    {{-- CTA --}}
                     <div class="flex flex-wrap gap-3 pt-2">
                         @if (!empty($cleanPhoneNumber))
                             <a href="https://wa.me/{{ ltrim($cleanPhoneNumber, '+') }}" target="_blank"

@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'admin@desa.com'], // Cari berdasarkan email untuk menghindari duplikasi
             [
-                'name' => 'Radianus', // Nama admin utama
+                'name' => 'Admin', // Nama admin utama
                 'password' => Hash::make('password'), // Password: password
                 'role' => 'admin', // Atur role sebagai 'admin'
                 'email_verified_at' => now(), // Verifikasi email secara otomatis
@@ -26,18 +26,5 @@ class UserSeeder extends Seeder
                 'avatar' => 'https://ui-avatars.com/api/?name=' . urlencode('Radianus') . '&color=7F9CF5&background=EBF4FF',
             ]
         );
-
-        // // 2. Buat Beberapa User Biasa (Role 'user')
-        // User::factory()->count(2)->create([
-        //     'role' => 'user', // Atur role sebagai 'user'
-        // ]);
-
-        // // 3. Buat User Admin Tambahan (Opsional)
-        // User::factory()->count(1)->create([
-        //     'name' => 'Admin Test',
-        //     'email' => 'test@admin.com',
-        //     'password' => Hash::make('password'),
-        //     'role' => 'admin',
-        // ]);
     }
 }

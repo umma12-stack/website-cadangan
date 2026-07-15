@@ -50,7 +50,7 @@ class ProfileController extends Controller
 
             $lat = $googleMapsLatitudeContent->content;
             $lon = $googleMapsLongitudeContent->content;
-            $googleMapsEmbedUrl = "https://maps.google.com/maps?q=Sambirejo,+Kec.+Plupuh,+Kabupaten+Sragen,+Jawa+Tengah&hl=en&z=14&output=embed";
+            $googleMapsEmbedUrl = "https://maps.google.com/maps?q=Pungsari,+Kec.+Plupuh,+Kabupaten+Sragen,+Jawa+Tengah&hl=en&z=14&output=embed";
         }
         // --- AKHIR PERBAIKAN GOOGLE MAPS ---
 
