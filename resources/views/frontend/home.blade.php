@@ -199,35 +199,6 @@
             </div>
         </section>
 
-{{-- ======================================================
-            ALUR LAYANAN
-        ======================================================= --}}
-        <section id="alur-layanan" class="bg-slate-50 py-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-xl mx-auto mb-12">
-                    <p class="text-xs uppercase tracking-widest text-emerald-600 font-semibold">Panduan</p>
-                    <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Langkah Layanan Digital</h2>
-                    <p class="text-sm text-slate-600 mt-3">Proses yang ringkas dan transparan agar warga dapat mengakses layanan dengan nyaman.</p>
-                </div>
-                <div class="grid md:grid-cols-3 gap-6 relative">
-                    <div class="hidden md:block absolute top-6 left-[16.5%] right-[16.5%] h-px bg-slate-300"></div>
-                    @foreach ([
-                        ['title' => 'Isi Permohonan', 'desc' => 'Lengkapi data dan unggah dokumen yang dibutuhkan.'],
-                        ['title' => 'Verifikasi', 'desc' => 'Petugas memeriksa kelengkapan dan validasi data.'],
-                        ['title' => 'Dokumen Siap', 'desc' => 'Notifikasi dikirim saat dokumen dapat diambil.'],
-                    ] as $i => $step)
-                        <div class="relative text-center">
-                            <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold mx-auto mb-4 relative z-10">
-                                {{ $i + 1 }}
-                            </div>
-                            <h3 class="text-sm font-semibold text-slate-900 mb-1.5">{{ $step['title'] }}</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">{{ $step['desc'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
         {{-- ======================================================
             STATISTIK DESA
         ======================================================= --}}
