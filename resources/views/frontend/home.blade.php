@@ -8,10 +8,9 @@
             ];
         });
 
-        // Cek apakah avatar menggunakan URL storage atau path aset lokal
         $avatarPath = $avatarKepalaDesa->content ?? 'images/avatar_kades_dummy.jpg';
-        $avatarUrl = \Illuminate\Support\Str::startsWith($avatarPath, 'images/') 
-            ? asset($avatarPath) 
+        $avatarUrl = \Illuminate\Support\Str::startsWith($avatarPath, 'images/')
+            ? asset($avatarPath)
             : asset('storage/' . $avatarPath);
 
         $namaKades = $namaKepalaDesa->content ?? 'Kepala Desa';
@@ -28,7 +27,7 @@
         {{-- ======================================================
             HERO SLIDER
         ======================================================= --}}
-        <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-emerald-800 via-slate-800 to-slate-900" 
+        <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-[var(--color-primary)] via-[var(--color-secondary)] to-[var(--color-accent)]"
             x-data="{
                 slides: {{ $heroSlides->toJson() }},
                 active: 0,
@@ -51,7 +50,7 @@
             <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 md:pt-28 md:pb-28">
                 <div class="max-w-2xl">
                     <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-1.5 rounded-full text-xs md:text-sm text-emerald-100 mb-6">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-[var(--color-primary-light)] animate-pulse"></span>
                         Portal Resmi {{ $villageTitle }}
                     </div>
 
@@ -65,7 +64,7 @@
 
                     <div class="flex flex-wrap gap-3">
                         <a href="{{ route('surat-online.index') }}"
-                            class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold bg-emerald-400 hover:bg-emerald-300 text-emerald-950 transition-all">
+                            class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white transition-all">
                             Ajukan Surat Online
                             <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                         </a>
@@ -80,7 +79,7 @@
                     <div class="flex items-center gap-2 mt-10">
                         <template x-for="(s, i) in slides" :key="i">
                             <button @click="active = i" class="h-1.5 rounded-full transition-all"
-                                :class="i === active ? 'w-8 bg-emerald-300' : 'w-3 bg-white/20'"></button>
+                                :class="i === active ? 'w-8 bg-[var(--color-primary-light)]' : 'w-3 bg-white/20'"></button>
                         </template>
                     </div>
                 @endif
@@ -88,30 +87,30 @@
         </section>
 
         {{-- ======================================================
-            KEUNGGULAN + SAMBUTAN KADES (SINGLE SECTION OVERLAP)
+            KEUNGGULAN + SAMBUTAN KADES
         ======================================================= --}}
         <section class="relative z-20 -mt-12 pb-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-[1.3fr_1fr] gap-6">
                     {{-- Keunggulan --}}
                     <div class="bg-white rounded-3xl border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.06)] p-6 md:p-8">
-                        <p class="text-xs uppercase tracking-widest text-emerald-700 font-semibold mb-6">Kenapa memilih layanan kami</p>
+                        <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-6">Kenapa memilih layanan kami</p>
 
                         <div class="space-y-4">
                             <div class="flex items-center gap-4 rounded-2xl bg-emerald-50/60 p-4">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-600 flex items-center justify-center text-white flex-shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-[var(--color-primary)] flex items-center justify-center text-white flex-shrink-0">
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                                 </div>
                                 <p class="text-sm font-medium text-slate-800">Data transparan & terverifikasi</p>
                             </div>
                             <div class="flex items-center gap-4 rounded-2xl bg-emerald-50/60 p-4">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-600 flex items-center justify-center text-white flex-shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-[var(--color-primary)] flex items-center justify-center text-white flex-shrink-0">
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                                 </div>
                                 <p class="text-sm font-medium text-slate-800">Pelayanan lebih cepat</p>
                             </div>
                             <div class="flex items-center gap-4 rounded-2xl bg-emerald-50/60 p-4">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-600 flex items-center justify-center text-white flex-shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-[var(--color-primary)] flex items-center justify-center text-white flex-shrink-0">
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-8 0 4 4 0 008 0zm6 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
                                 </div>
                                 <p class="text-sm font-medium text-slate-800">Akses untuk semua warga</p>
@@ -119,30 +118,30 @@
                         </div>
 
                         <div class="border-t border-slate-100 mt-6 pt-6">
-                            <p class="text-xs uppercase tracking-widest text-emerald-700 font-semibold mb-3">Akses cepat</p>
+                            <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-3">Akses cepat</p>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                                 <a href="{{ route('aduan.index') }}" class="flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-emerald-50 px-3 py-2.5 transition-all text-slate-700 font-medium">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Pengaduan
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]"></span> Pengaduan
                                 </a>
                                 <a href="{{ route('data-pembangunan.index') }}" class="flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-emerald-50 px-3 py-2.5 transition-all text-slate-700 font-medium">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Pembangunan
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]"></span> Pembangunan
                                 </a>
                                 <a href="{{ route('news') }}" class="flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-emerald-50 px-3 py-2.5 transition-all text-slate-700 font-medium">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Berita
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]"></span> Berita
                                 </a>
                                 <a href="{{ route('gallery') }}" class="flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-emerald-50 px-3 py-2.5 transition-all text-slate-700 font-medium">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Galeri
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]"></span> Galeri
                                 </a>
                             </div>
                         </div>
                     </div>
 
                     {{-- Kartu Sambutan --}}
-                    <div class="relative bg-gradient-to-br from-emerald-950 to-teal-900 text-white rounded-3xl p-6 md:p-8 flex flex-col justify-between overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.08)]">
+                    <div class="relative bg-gradient-to-br from-[var(--color-primary-darker)] to-[var(--color-accent)] text-white rounded-3xl p-6 md:p-8 flex flex-col justify-between overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.08)]">
                         <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-400/10 rounded-full blur-2xl"></div>
                         <div class="relative">
                             <div class="flex items-center gap-4 mb-5">
-                                <div class="w-14 h-14 rounded-full overflow-hidden ring-2 ring-emerald-400/50 bg-emerald-800 flex-shrink-0">
+                                <div class="w-14 h-14 rounded-full overflow-hidden ring-2 ring-[var(--color-primary-light)] bg-[var(--color-primary-dark)] flex-shrink-0">
                                     <img src="{{ $avatarUrl }}" alt="Kepala Desa {{ $namaKades }}" class="w-full h-full object-cover">
                                 </div>
                                 <div>
@@ -170,10 +169,10 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
                     <div>
-                        <p class="text-xs uppercase tracking-widest text-emerald-600 font-semibold">Layanan</p>
+                        <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold">Layanan</p>
                         <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Akses Layanan Utama</h2>
                     </div>
-                    <a href="{{ route('service-procedures') }}" class="inline-flex items-center text-sm font-medium text-emerald-700 hover:text-emerald-900">
+                    <a href="{{ route('service-procedures') }}" class="inline-flex items-center text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
                         Lihat semua layanan <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                     </a>
                 </div>
@@ -186,9 +185,9 @@
                         ['route' => 'data-pembangunan.index', 'icon' => 'fa-database', 'title' => 'Data Pembangunan', 'desc' => 'Ikuti progres dan program desa.', 'num' => '04'],
                     ] as $item)
                         <a href="{{ route($item['route']) }}"
-                            class="group relative rounded-2xl bg-slate-50 hover:bg-slate-900 border border-slate-200 hover:border-slate-900 p-6 transition-all duration-300 overflow-hidden">
+                            class="group relative rounded-2xl bg-slate-50 hover:bg-[var(--color-accent)] border border-slate-200 hover:border-[var(--color-accent)] p-6 transition-all duration-300 overflow-hidden">
                             <span class="absolute -right-2 -top-4 text-6xl font-black text-slate-200 group-hover:text-white/10 transition-colors">{{ $item['num'] }}</span>
-                            <div class="relative w-11 h-11 rounded-xl bg-emerald-100 group-hover:bg-emerald-500 flex items-center justify-center text-emerald-600 group-hover:text-white mb-5 transition-colors">
+                            <div class="relative w-11 h-11 rounded-xl bg-emerald-100 group-hover:bg-[var(--color-primary)] flex items-center justify-center text-[var(--color-primary)] group-hover:text-white mb-5 transition-colors">
                                 <i class="fa-solid {{ $item['icon'] }}"></i>
                             </div>
                             <h3 class="relative text-sm font-semibold text-slate-900 group-hover:text-white mb-1.5 transition-colors">{{ $item['title'] }}</h3>
@@ -205,7 +204,7 @@
         <section id="statistik" class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-10">
-                    <p class="text-xs uppercase tracking-widest text-emerald-600 font-semibold">Data</p>
+                    <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold">Data</p>
                     <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Statistik Desa</h2>
                     <p class="text-sm text-slate-600 mt-2">Gambaran singkat kondisi {{ $villageTitle }} berdasarkan data terakhir.</p>
                 </div>
@@ -246,15 +245,15 @@
         <section id="program-desa" class="bg-slate-50 py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-10">
-                    <p class="text-xs uppercase tracking-widest text-emerald-600 font-semibold">Program</p>
+                    <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold">Program</p>
                     <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Program Unggulan Desa</h2>
                 </div>
 
                 @if (isset($programDesa) && $programDesa->count())
                     <div class="grid md:grid-cols-2 gap-4">
                         @foreach ($programDesa as $program)
-                            <div class="bg-white rounded-2xl p-6 flex gap-4 border border-slate-200 hover:border-emerald-300 transition-colors">
-                                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <div class="bg-white rounded-2xl p-6 flex gap-4 border border-slate-200 hover:border-[var(--color-primary-light)] transition-colors">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-50 text-[var(--color-primary)] flex items-center justify-center">
                                     <i class="fa-solid fa-star"></i>
                                 </div>
                                 <div>
