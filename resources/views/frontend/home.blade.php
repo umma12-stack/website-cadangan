@@ -268,5 +268,298 @@
                 @endif
             </div>
         </section>
+    {{-- ======================================================
+            POTENSI DESA
+        ======================================================= --}}
+        <section id="potensi" class="bg-white py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">
+                            Potensi {{ $villageTitle }}
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Sumber daya dan keunggulan yang dimiliki desa.
+                        </p>
+                    </div>
+                    <a href="{{ route('potentials') }}"
+                        class="inline-flex items-center text-sm text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                        Lihat semua potensi
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                @if ($potentials->count())
+                    <div class="grid md:grid-cols-3 gap-6">
+                        @foreach ($potentials as $potential)
+                            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-transform hover:-translate-y-1 duration-300">
+                                @if ($potential->image)
+                                    <img src="{{ \Illuminate\Support\Facades\Storage::url($potential->image) }}"
+                                        alt="{{ $potential->title }}" class="w-full h-40 object-cover">
+                                @else
+                                    <div class="w-full h-40 bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+                                        Tidak ada gambar
+                                    </div>
+                                @endif
+                                <div class="p-5 flex flex-col gap-2">
+                                    <h3 class="text-base font-semibold text-slate-900">{{ $potential->title }}</h3>
+                                    <p class="text-xs text-slate-600">
+                                        {!! \Illuminate\Support\Str::limit(strip_tags($potential->description), 120) !!}
+                                    </p>
+                                    <a href="{{ route('potentials') }}"
+                                        class="mt-2 inline-flex items-center text-xs text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                                        Selengkapnya
+                                        <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-sm text-slate-600">Belum ada data potensi desa.</p>
+                @endif
+            </div>
+        </section>
+
+        {{-- ======================================================
+            BERITA & PENGUMUMAN
+        ======================================================= --}}
+        <section id="berita" class="bg-slate-50 py-16 border-y border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">Berita & Pengumuman</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Informasi terkini mengenai kegiatan dan kebijakan desa.
+                        </p>
+                    </div>
+                    <a href="{{ route('news') }}"
+                        class="inline-flex items-center text-sm text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                        Lihat semua berita
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                @if ($news->count())
+                    <div class="grid md:grid-cols-3 gap-6">
+                        @foreach ($news as $article)
+                            <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition-shadow duration-300">
+                                @if ($article->image)
+                                    <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full h-40 object-cover">
+                                @else
+                                    <div class="w-full h-40 bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+                                        Tidak ada gambar
+                                    </div>
+                                @endif
+                                <div class="p-5 flex flex-col flex-1">
+                                    <p class="text-[11px] text-slate-500 mb-1">
+                                        {{ $article->published_at ? $article->published_at->format('d F Y') : '-' }}
+                                    </p>
+                                    <h3 class="text-sm font-semibold mb-2 text-slate-900 line-clamp-2">
+                                        <a href="{{ route('news.show', $article->slug) }}" class="hover:text-[var(--color-primary)]">
+                                            {{ \Illuminate\Support\Str::limit($article->title, 60) }}
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-slate-600 line-clamp-3 flex-1">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($article->content), 110) }}
+                                    </p>
+                                    <a href="{{ route('news.show', $article->slug) }}"
+                                        class="mt-3 inline-flex items-center text-xs text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                                        Baca selengkapnya
+                                        <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
+                                    </a>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-sm text-slate-600">Belum ada berita yang dipublikasikan.</p>
+                @endif
+            </div>
+        </section>
+
+        {{-- ======================================================
+            GALERI
+        ======================================================= --}}
+        <section id="galeri" class="bg-white py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">
+                            Galeri {{ $villageTitle }}
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Dokumentasi kegiatan dan momen penting desa.
+                        </p>
+                    </div>
+                    <a href="{{ route('gallery') }}"
+                        class="inline-flex items-center text-sm text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                        Lihat semua galeri
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                @if ($homepageGalleries->count())
+                    <div class="grid md:grid-cols-3 gap-6">
+                        @foreach ($homepageGalleries as $gallery)
+                            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                                <a href="{{ route('gallery.show', $gallery->slug) }}" class="block">
+                                    @if ($gallery->cover_image)
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::url($gallery->cover_image) }}"
+                                            alt="Sampul {{ $gallery->name }}"
+                                            class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500">
+                                    @elseif ($gallery->images->isNotEmpty())
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::url($gallery->images->first()->path) }}"
+                                            alt="Sampul {{ $gallery->name }}"
+                                            class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500">
+                                    @else
+                                        <div class="w-full h-40 flex items-center justify-center bg-slate-100 text-slate-400 text-sm">
+                                            Tidak ada gambar
+                                        </div>
+                                    @endif
+                                    <div class="p-5">
+                                        <h4 class="text-sm font-semibold text-slate-900 mb-1">
+                                            {{ \Illuminate\Support\Str::limit($gallery->name, 40) }}
+                                        </h4>
+                                        <p class="text-[11px] text-slate-500 mb-1">
+                                            {{ $gallery->images->count() }} foto
+                                        </p>
+                                        <span class="inline-flex items-center text-[11px] text-[var(--color-primary)] group-hover:text-[var(--color-primary-dark)]">
+                                            Lihat galeri
+                                            <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-sm text-slate-600">Belum ada galeri yang ditampilkan.</p>
+                @endif
+            </div>
+        </section>
+
+        {{-- ======================================================
+            CTA BAND
+        ======================================================= --}}
+        <section class="bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid md:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300">Partisipasi Warga</p>
+                        <h2 class="text-2xl md:text-3xl font-semibold mt-2">Bangun desa melalui kolaborasi</h2>
+                        <p class="text-sm text-slate-300 mt-2">
+                            Sampaikan aspirasi, cari informasi layanan, atau ikuti program desa untuk kesejahteraan bersama.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 md:justify-end">
+                        <a href="{{ route('aduan.index') }}"
+                            class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium bg-[var(--color-primary-light)] hover:bg-[var(--color-primary)] text-slate-900 transition-all">
+                            Kirim Aspirasi
+                            <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                        <a href="{{ route('news') }}"
+                            class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium border border-slate-500 hover:border-white text-white transition-all">
+                            Update Berita Desa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ======================================================
+            KONTAK & LOKASI
+        ======================================================= --}}
+        <section id="kontak" class="bg-slate-50 py-16 border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-start">
+                <div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden h-72 md:h-80 shadow-sm">
+                        @if ($googleMapsEmbedUrl)
+                            <iframe src="{{ $googleMapsEmbedUrl }}" width="100%" height="100%"
+                                style="min-height: 300px; border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade" class="rounded-none"></iframe>
+                        @else
+                            <div class="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400 text-sm"
+                                style="min-height: 300px;">
+                                Peta belum diatur atau koordinat tidak valid.
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900 mb-2">Kontak & Lokasi</h2>
+                        <p class="text-sm text-slate-600">
+                            Hubungi kami atau kunjungi kantor desa pada jam operasional.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-slate-700">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-[var(--color-primary)]"></i>
+                            <div>
+                                <p class="text-[11px] text-slate-400 uppercase tracking-widest mb-0.5">Alamat</p>
+                                <p class="text-sm">
+                                    @if ($contactAddress && $contactAddress->content)
+                                        {!! $contactAddress->content !!}
+                                    @else
+                                        Alamat belum diatur.
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope mt-1 text-[var(--color-primary)]"></i>
+                            <div>
+                                <p class="text-[11px] text-slate-400 uppercase tracking-widest mb-0.5">Email</p>
+                                <p class="text-sm">
+                                    @if ($contactEmail && $contactEmail->content)
+                                        <a href="mailto:{{ strip_tags($contactEmail->content) }}"
+                                            class="text-[var(--color-primary)] hover:underline">
+                                            {{ strip_tags($contactEmail->content) }}
+                                        </a>
+                                    @else
+                                        Email belum diatur.
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone mt-1 text-[var(--color-primary)]"></i>
+                            <div>
+                                <p class="text-[11px] text-slate-400 uppercase tracking-widest mb-0.5">Telepon</p>
+                                <p class="text-sm">
+                                    @if ($contactPhone && $contactPhone->content)
+                                        <a href="tel:{{ $cleanPhoneNumber }}" class="text-[var(--color-primary)] hover:underline">
+                                            {{ strip_tags($contactPhone->content) }}
+                                        </a>
+                                    @else
+                                        Telepon belum diatur.
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        @if (!empty($cleanPhoneNumber))
+                            <a href="https://wa.me/{{ ltrim($cleanPhoneNumber, '+') }}" target="_blank"
+                                class="inline-flex items-center px-4 py-2 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-xs font-medium text-white transition-all shadow">
+                                <i class="fa-brands fa-whatsapp mr-2"></i>
+                                Hubungi via WhatsApp
+                            </a>
+                        @endif
+                        <a href="#hero"
+                            class="inline-flex items-center px-4 py-2 rounded-full border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-all">
+                            <i class="fa-solid fa-arrow-up mr-2 text-[10px]"></i>
+                            Kembali ke atas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 </x-app-layout>
