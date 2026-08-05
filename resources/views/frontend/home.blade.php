@@ -36,13 +36,13 @@
             }"
             x-init="if (slides.length > 1) { setInterval(() => next(), 7000); }">
 
-            <div class="absolute inset-0">
+<div class="absolute inset-0">
                 <template x-if="slides.length">
-                    <div class="w-full h-full bg-cover bg-center transition-all duration-700 opacity-20"
+                    <div class="w-full h-full bg-cover bg-center transition-all duration-700"
                         :style="slides[active].image ? `background-image:url('${slides[active].image}')` : ''">
                     </div>
                 </template>
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent"></div>
                 <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl"></div>
                 <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-teal-400/10 rounded-full blur-3xl"></div>
             </div>
