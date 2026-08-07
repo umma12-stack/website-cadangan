@@ -257,8 +257,8 @@
                                     <i class="fa-solid fa-star"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-base font-semibold text-slate-900 mb-1">{{ $program->title }}</h3>
-                                    <p class="text-xs text-slate-600 leading-relaxed">{{ $program->description }}</p>
+<h3 class="text-base font-semibold text-slate-900 mb-1">{{ $program->name }}</h3>
+<p class="text-xs text-slate-600 leading-relaxed">{{ $program->deskripsi }}</p>
                                 </div>
                             </div>
                         @endforeach
