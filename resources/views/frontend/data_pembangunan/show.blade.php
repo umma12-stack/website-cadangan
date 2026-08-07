@@ -8,37 +8,44 @@
     </x-slot>
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6 text-gray-900">
-                        <h3 class="text-2xl font-bold mb-4 text-accent text-center" data-aos="fade-down">
+            <div class="bg-white overflow-hidden shadow-sm rounded-[1.5rem] border border-gray-100">
+                <div class="p-8 text-gray-900">
+                    <div class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold font-serif mb-6 text-center" style="color: var(--color-accent);" data-aos="fade-down">
                             {{ $data_pembangunan->title }}
                         </h3>
+                        
                         @if ($data_pembangunan->image)
-                            <img src="{{ $data_pembangunan->image_url }}" alt="{{ $data_pembangunan->title }}"
-                                class="w-full h-full object-cover rounded-lg shadow-md mb-6" data-aos="zoom-in">
+                            <div class="rounded-[1.5rem] overflow-hidden shadow-md mb-8" data-aos="zoom-in">
+                                <img src="{{ $data_pembangunan->image_url }}" alt="{{ $data_pembangunan->title }}"
+                                    class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
                         @endif
 
-                        <p class="text-gray-700 " data-aos="fade-down" data-aos-delay="100">
-                            Pelaksanaan :
-                            {{ $data_pembangunan->date_at ? $data_pembangunan->date_at->format('d F Y') : '-' }}
-                        </p>
+                        <div class="bg-gray-50 rounded-[1.5rem] p-6 mb-8 flex flex-col sm:flex-row gap-6 justify-center text-center sm:text-left border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                            <div class="flex-1 border-b sm:border-b-0 sm:border-r border-gray-200 pb-4 sm:pb-0">
+                                <p class="text-sm text-gray-500 mb-1 uppercase tracking-wider font-semibold">Pelaksanaan</p>
+                                <p class="text-lg font-medium text-gray-800">
+                                    <i class="far fa-calendar-alt mr-2" style="color: var(--color-primary)"></i>
+                                    {{ $data_pembangunan->date_at ? $data_pembangunan->date_at->format('d F Y') : '-' }}
+                                </p>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-500 mb-1 uppercase tracking-wider font-semibold">Lokasi</p>
+                                <p class="text-lg font-medium text-gray-800">
+                                    <i class="fas fa-map-marker-alt mr-2" style="color: var(--color-accent)"></i>
+                                    {{ $data_pembangunan->lokasi ? $data_pembangunan->lokasi : '-' }}
+                                </p>
+                            </div>
+                        </div>
 
-                        <p class="text-gray-700 " data-aos="fade-down" data-aos-delay="100">
-                            Lokasi :
-                            {{ $data_pembangunan->lokasi ? $data_pembangunan->lokasi : '-' }}
-                        </p>
-
-                        <div class="prose max-w-none text-gray-700 leading-relaxed"
-                            style="color: var(--color-dark-text);" data-aos="fade-up">
+                        <div class="prose max-w-none text-gray-700 leading-relaxed" data-aos="fade-up">
                             {!! $data_pembangunan->content !!}
                         </div>
 
-                        <div class="mt-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="mt-12 pt-8 border-t border-gray-100 text-center" data-aos="fade-up" data-aos-delay="200">
                             <a href="{{ route('data-pembangunan.index') }}"
-                                class="inline-flex items-center px-4 py-2 bg-gray-200 border border-transparent rounded-md font-semibold text-xs text-gray-800 uppercase tracking-widest hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 transition ease-in-out duration-150"
-                                style="color: var(--color-dark-text); focus-ring-color: var(--color-secondary);">
-                                {{-- Ubah warna fokus --}}
+                                class="inline-flex items-center px-6 py-3 bg-gray-100 rounded-[1.5rem] font-semibold text-sm text-gray-700 hover:bg-gray-200 transition ease-in-out duration-150">
                                 &larr; Kembali ke Data Pembangunan
                             </a>
                         </div>

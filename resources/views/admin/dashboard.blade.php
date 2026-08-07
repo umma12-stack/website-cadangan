@@ -82,17 +82,17 @@
                                     d="M11.362 2c4.156 0 2.638 6 2.638 6s6-1.65 6 2.457v11.543h-16v-20h7.362zm.827-2h-10.189v24h20v-14.386c0-2.391-6.648-9.614-9.811-9.614zm4.811 13h-10v-1h10v1zm0 2h-10v1h10v-1zm0 3h-10v1h10v-1z" />
                             </svg>
                         </div>
-                        {{-- Card Agenda Kegiatan --}}
+                        {{-- Card Data Pembangunan --}}
                         <div
                             class="bg-teal-600 dark:bg-teal-700 text-white p-6 rounded-lg shadow-lg flex items-center justify-between transition-transform transform hover:scale-105 duration-200">
                             <div>
-                                <div class="text-3xl font-bold">{{ $totalEvents }}</div>
-                                <div class="text-sm opacity-90">Agenda Kegiatan</div>
+                                <div class="text-3xl font-bold">{{ $totalDataPembangunan }}</div>
+                                <div class="text-sm opacity-90">Data Pembangunan</div>
                             </div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24"
                                 fill="currentColor">
                                 <path
-                                    d="M20 20h-4v-4h4v4zm-6-10h-4v4h4v-4zm6 0h-4v4h4v-4zm-12 6h-4v4h4v-4zm6 0h-4v4h4v-4zm-6-6h-4v4h4v-4zm16-8v22h-24v-22h3v1c0 1.103.897 2 2 2s2-.897 2-2v-1h10v1c0 1.103.897 2 2 2s2-.897 2-2v-1h3zm-2 6h-20v14h20v-14zm-2-7c0-.552-.447-1-1-1s-1 .448-1 1v2c0 .552.447 1 1 1s1-.448 1-1v-2zm-14 2c0 .552-.447 1-1 1s-1-.448-1-1v-2c0-.552.447-1 1-1s1 .448 1 1v2z" />
+                                    d="M15 5h5v5h4v8h-4v5h-20v-22h15v4zm-5 12h-8v4h8v-4zm8 0h-7v4h7v-4zm-11-5h-5v4h5v-4zm9 0h-8v4h8v-4zm6 0h-5v4h5v-4zm-11-5v4h7v-4h-7zm-1 0h-8v4h8v-4zm-3-4h-5v3h5v-3zm6 0h-5v3h5v-3z" />
                             </svg>
                         </div>
                         {{-- Card Lembaga Desa --}}
@@ -146,7 +146,7 @@
                         Status Layanan</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                         {{-- Card Pengajuan Surat Pending --}}
-                        <div
+                        {{-- <div
                             class="bg-yellow-500 dark:bg-yellow-600 text-white p-6 rounded-lg shadow-lg flex items-center justify-between transition-transform transform hover:scale-105 duration-200">
                             <div>
                                 <div class="text-3xl font-bold">{{ $pendingSuratRequests }}</div>
@@ -155,7 +155,7 @@
                             <a href="{{ route('admin.surat-online.index') }}"
                                 class="text-white text-sm font-semibold underline hover:no-underline transition-colors">Lihat
                                 &rarr;</a>
-                        </div>
+                        </div> --}}
                         {{-- Card Komentar Pending --}}
                         <div
                             class="bg-red-500 dark:bg-red-600 text-white p-6 rounded-lg shadow-lg flex items-center justify-between transition-transform transform hover:scale-105 duration-200">
@@ -172,7 +172,7 @@
                             class="bg-indigo-600 dark:bg-indigo-700 text-white p-6 rounded-lg shadow-lg flex items-center justify-between transition-transform transform hover:scale-105 duration-200">
                             <div>
                                 <div class="text-3xl font-bold">{{ $totalServiceProcedures }}</div>
-                                <div class="text-sm opacity-90">Prosedur Layanan</div>
+                                <div class="text-sm opacity-90">Daftar Prosedur Layanan</div>
                             </div>
                             <a href="{{ route('admin.service-procedures.index') }}"
                                 class="text-white text-sm font-semibold underline hover:no-underline transition-colors">Lihat
@@ -227,15 +227,15 @@
 
                         <div>
                             <h5 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 transition-colors">
-                                Pengajuan Surat Terbaru</h5>
+                                Aduan Masyarakat Terbaru</h5>
                             <ul class="space-y-3">
-                                @forelse($latestServiceRequests as $requestItem)
+                                @forelse($latestAduan as $requestItem)
                                     <li
                                         class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm flex items-center justify-between transition-colors duration-200">
                                         <div>
-                                            <a href="{{ route('admin.service-requests.show', $requestItem) }}"
+                                            <a href="{{ route('admin.aduan.show', $requestItem) }}"
                                                 class="text-gray-800 dark:text-gray-100 font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                                                {{ Str::limit($requestItem->jenis_surat, 40) }}
+                                                {{ Str::limit($requestItem->isi_aduan, 40) }}
                                             </a>
                                             <p class="text-xs text-gray-500 dark:text-gray-400">
                                                 {{ $requestItem->nama }} -
@@ -259,21 +259,21 @@
                                 @empty
                                     <li
                                         class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg text-gray-500 dark:text-gray-400 text-sm transition-colors">
-                                        Tidak ada pengajuan surat terbaru.</li>
+                                        Tidak ada aduan terbaru.</li>
                                 @endforelse
                             </ul>
                             @if ($pendingSuratRequests > 0)
                                 <div class="text-right mt-4">
                                     <a href="{{ route('admin.surat-online.index') }}"
                                         class="text-blue-600 dark:text-blue-400 text-sm hover:underline transition-colors">Lihat
-                                        Semua Pengajuan &rarr;</a>
+                                        Semua Aduan &rarr;</a>
                                 </div>
                             @endif
                         </div>
                     </div>
 
                     {{-- Komentar Pending Terbaru --}}
-                    <h5 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 mt-8 transition-colors">
+                    {{-- <h5 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 mt-8 transition-colors">
                         Komentar Pending Terbaru</h5>
                     <ul class="space-y-3">
                         @forelse($latestComments as $commentItem)
@@ -312,7 +312,7 @@
                                 class="text-blue-600 dark:text-blue-400 text-sm hover:underline transition-colors">Lihat
                                 Semua Komentar Pending &rarr;</a>
                         </div>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
         </div>

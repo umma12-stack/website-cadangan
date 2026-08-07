@@ -25,8 +25,8 @@
                     </li>
                     <li><a href="https://dpmd.sragenkab.go.id/" class="transition hover:text-primary-dark">Dinas PMD
                             Kab. Sragen</a></li>
-                    <li><a href="https://plupuh.sragenkab.go.id/" class="transition hover:text-primary-dark">
-                            Kec. Plupuh Kab. Sragen</a></li>
+                    <li><a href="https://tangen.sragenkab.go.id/" class="transition hover:text-primary-dark">
+                            Kec. Tangen Kab. Sragen</a></li>
                 </ul>
             </div>
 
@@ -34,9 +34,7 @@
             <div>
                 <h4 class="text-lg font-semibold mb-3 text-primary">Layanan</h4>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{{ route('surat-online.index') }}" class="transition hover:text-primary-dark">Surat
-                            Online</a></li>
-                    <li><a href="{{ route('service-procedures') }}" class="transition hover:text-primary-dark">Prosedur
+                    <li><a href="{{ route('service-procedures') }}" class="transition hover:text-primary-dark">Daftar
                             Layanan</a></li>
                     <li><a href="{{ route('documents') }}" class="transition hover:text-primary-dark">Dokumen Publik</a>
                     </li>
