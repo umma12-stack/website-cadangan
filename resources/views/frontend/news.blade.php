@@ -1,87 +1,74 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-dark-text leading-tight">
-            {{ __('Berita Desa') }}
-        </h2>
-    </x-slot>
+    <div class="bg-white text-slate-800">
+        <x-frontend.page-header
+            title="Berita Desa"
+            subtitle="Informasi terkini mengenai kegiatan dan kebijakan desa."
+            :breadcrumbs="[
+                ['label' => 'Berita'],
+            ]"
+        />
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <section class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {{-- Kolom Kiri: Daftar Berita --}}
+                    <div class="lg:col-span-2 space-y-5">
+                        @forelse ($news as $article)
+                            <article class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-[var(--color-primary-light)] transition-colors">
+                                <div class="flex flex-col md:flex-row gap-5">
+                                    @if ($article->image)
+                                        <img src="{{ Storage::url($article->image) }}" alt="{{ $article->title }}"
+                                            class="w-full md:w-1/3 h-40 object-cover rounded-xl">
+                                    @endif
+                                    <div class="md:flex-1">
+                                        <h3 class="text-base font-semibold text-slate-900">
+                                            <a href="{{ route('news.show', $article->slug) }}" class="hover:text-[var(--color-primary)]">
+                                                {{ $article->title }}
+                                            </a>
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-1">
+                                            Oleh {{ $article->author ?? 'Admin' }} &bull;
+                                            {{ $article->published_at ? $article->published_at->format('d F Y') : '-' }}
+                                        </p>
+                                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                            {{ Str::limit(strip_tags($article->content), 150) }}
+                                        </p>
+                                        <a href="{{ route('news.show', $article->slug) }}"
+                                            class="inline-flex items-center text-xs font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] mt-3">
+                                            Baca Selengkapnya
+                                            <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        @empty
+                            <p class="text-sm text-slate-600 text-center py-8">Belum ada berita yang dipublikasikan.</p>
+                        @endforelse
 
-            {{-- === Kolom Kiri: Daftar Berita === --}}
-            <div class="lg:col-span-2 space-y-8">
-
-                @forelse ($news as $article)
-                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 hover:shadow-md transition"
-                        data-aos="fade-up" data-aos-delay="100">
-                        <div class="flex flex-col md:flex-row gap-6">
-                            @if ($article->image)
-                                <img src="{{ Storage::url($article->image) }}" alt="{{ $article->title }}"
-                                    class="w-full md:w-1/3 h-48 object-cover rounded-lg">
-                            @endif
-                            <div class="md:flex-1">
-                                <h4 class="text-xl font-bold text-dark-text hover:text-primary transition">
-                                    <a href="{{ route('news.show', $article->slug) }}">
-                                        {{ $article->title }}
-                                    </a>
-                                </h4>
-                                <p class="text-sm text-gray-500 mt-1">
-                                    Oleh {{ $article->author ?? 'Admin' }} •
-                                    {{ $article->published_at ? $article->published_at->format('d F Y') : '-' }}
-                                </p>
-                                <p class="mt-2 text-gray-700 leading-relaxed">
-                                    {{ Str::limit(strip_tags($article->content), 150) }}
-                                </p>
-                                <a href="{{ route('news.show', $article->slug) }}"
-                                    class="mt-3 inline-block text-primary hover:underline font-medium">
-                                    Baca Selengkapnya →
-                                </a>
-                            </div>
+                        <div class="mt-8">
+                            {{ $news->links() }}
                         </div>
                     </div>
-                @empty
-                    <p class="text-center text-gray-500">Belum ada berita yang dipublikasikan.</p>
-                @endforelse
 
-                <div class="mt-8">
-                    {{ $news->links() }}
+                    {{-- Sidebar --}}
+                    <aside>
+                        <x-frontend.content-card eyebrow="Berita Terbaru">
+                            <ul class="space-y-3">
+                                @forelse ($latestNews ?? [] as $latest)
+                                    <li>
+                                        <a href="{{ route('news.show', $latest->slug) }}"
+                                            class="block text-sm text-slate-700 hover:text-[var(--color-primary)] transition-colors font-medium">
+                                            {{ Str::limit($latest->title, 60) }}
+                                        </a>
+                                    </li>
+                                @empty
+                                    <li class="text-sm text-slate-400">Belum ada berita.</li>
+                                @endforelse
+                            </ul>
+                        </x-frontend.content-card>
+                    </aside>
                 </div>
             </div>
-
-            {{-- === Kolom Kanan: Sidebar === --}}
-            <aside class="space-y-8" data-aos="fade-left">
-                {{-- Berita Terbaru --}}
-                <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
-                    <h4 class="text-lg font-bold text-accent border-b pb-2 mb-4">Berita Terbaru</h4>
-                    <ul class="space-y-2">
-                        @forelse ($latestNews ?? [] as $latest)
-                            <li>
-                                <a href="{{ route('news.show', $latest->slug) }}"
-                                    class="block text-sm text-dark-text hover:text-primary transition font-medium">
-                                    • {{ Str::limit($latest->title, 60) }}
-                                </a>
-                            </li>
-                        @empty
-                            <li class="text-sm text-gray-400">Belum ada berita.</li>
-                        @endforelse
-                    </ul>
-                </div>
-
-                {{-- (Opsional) Kategori --}}
-                {{-- 
-                <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
-                    <h4 class="text-lg font-bold text-accent border-b pb-2 mb-4">Kategori</h4>
-                    <ul class="flex flex-wrap gap-2">
-                        @foreach ($categories ?? [] as $cat)
-                            <a href="{{ route('news.category', $cat->slug) }}"
-                                class="bg-soft-gray text-dark-text text-xs px-3 py-1 rounded-full hover:bg-primary hover:text-white transition">
-                                {{ $cat->name }}
-                            </a>
-                        @endforeach
-                    </ul>
-                </div>
-                --}}
-            </aside>
-        </div>
+        </section>
     </div>
 </x-app-layout>
