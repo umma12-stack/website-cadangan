@@ -1,22 +1,22 @@
 <x-app-layout>
-    {{-- <x-slot name="header">
-        <h2 class="font-semibold text-xl text-accent leading-tight">
-            {{ __('Sejarah Desa') }}
-        </h2>
-    </x-slot> --}}
+    <div class="bg-white text-slate-800">
+        <x-frontend.page-header
+            title="Sejarah Desa"
+            subtitle="Perjalanan dan asal-usul {{ $villageName->content ?? 'desa' }} dari masa ke masa."
+            :breadcrumbs="[
+                ['label' => 'Profil Desa'],
+                ['label' => 'Sejarah Desa'],
+            ]"
+        />
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <h3 class="text-2xl font-bold mb-4 text-accent" data-aos="fade-down">Sejarah Singkat
-                        {{ $villageName->content ?? '' }}
-                    </h3>
-                    <div class="prose text-gray-700 leading-relaxed mt-6" data-aos="fade-up" data-aos-delay="100">
+        <section class="py-12 md:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <x-frontend.content-card eyebrow="Sejarah Singkat {{ $villageName->content ?? '' }}">
+                    <div class="prose prose-sm max-w-none text-slate-700 leading-relaxed">
                         {!! $sejarah->content ?? 'Sejarah desa belum diatur. Silakan hubungi admin.' !!}
                     </div>
-                </div>
+                </x-frontend.content-card>
             </div>
-        </div>
+        </section>
     </div>
 </x-app-layout>
