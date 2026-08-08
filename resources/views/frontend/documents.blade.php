@@ -1,47 +1,41 @@
 <x-app-layout>
-    {{-- <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dokumen Publik Desa') }}
-        </h2>
-    </x-slot> --}}
+    <div class="bg-white text-slate-800">
+        <x-frontend.page-header
+            title="Dokumen Publik Desa"
+            subtitle="Arsip dokumen resmi yang bisa diunduh dan diakses oleh warga."
+            :breadcrumbs="[
+                ['label' => 'Dokumen Desa'],
+            ]"
+        />
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <h3 class="text-2xl font-bold mb-6 text-desa-brown text-center" data-aos="fade-down">Arsip Dokumen
-                        Resmi Desa</h3>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        @forelse ($documents as $index => $document)
-                            <div class="bg-white rounded-lg shadow-md overflow-hidden p-6" data-aos="fade-up"
-                                data-aos-delay="{{ 100 * ($index + 1) }}">
-                                <h4 class="text-xl font-bold mb-2 text-desa-green">{{ $document->title }}</h4>
-                                <p class="text-gray-700 text-sm mb-4">{{ Str::limit($document->description, 100) }}</p>
-                                <div class="flex items-center text-gray-600 text-sm mb-4">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-desa-skyblue"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                    <span>Tipe: {{ strtoupper($document->file_type ?? 'FILE') }}</span>
-                                </div>
-                                <a href="{{ route('documents.download', $document->slug) }}"
-                                    class="inline-block bg-desa-skyblue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md text-sm transition-colors duration-300">
-                                    Unduh Dokumen &rarr;
-                                </a>
-                            </div>
-                        @empty
-                            <p class="col-span-full text-center text-gray-500">Tidak ada dokumen yang dipublikasikan.
+        <section class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @forelse ($documents as $document)
+                        <div class="bg-white rounded-2xl border border-slate-200 hover:border-[var(--color-primary-light)] transition-colors p-6 flex flex-col">
+                            <h3 class="text-base font-semibold text-slate-900 mb-2">{{ $document->title }}</h3>
+                            <p class="text-xs text-slate-600 mb-4 flex-1">
+                                {{ Str::limit($document->description, 100) }}
                             </p>
-                        @endforelse
-                    </div>
+                            <div class="flex items-center text-xs text-slate-500 mb-4">
+                                <i class="fa-solid fa-file-lines mr-2 text-[var(--color-primary)]"></i>
+                                Tipe: {{ strtoupper($document->file_type ?? 'FILE') }}
+                            </div>
+                            <a href="{{ route('documents.download', $document->slug) }}"
+                                class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white transition-all">
+                                Unduh Dokumen
+                                <i class="fa-solid fa-download ml-2 text-[10px]"></i>
+                            </a>
+                        </div>
+                    @empty
+                        <p class="col-span-full text-sm text-slate-600 text-center py-8">Tidak ada dokumen yang dipublikasikan.</p>
+                    @endforelse
+                </div>
 
-                    <div class="mt-8">
-                        {{ $documents->links() }}
-                    </div>
+                <div class="mt-8">
+                    {{ $documents->links() }}
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </x-app-layout>
