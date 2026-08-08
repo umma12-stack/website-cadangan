@@ -1,77 +1,82 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $product->name }}
-        </h2>
-    </x-slot>
+    <div class="bg-white text-slate-800">
+        <x-frontend.page-header
+            :title="$product->name"
+            :subtitle="$product->short_description"
+            :breadcrumbs="[
+                ['label' => 'BumDesa', 'url' => route('products')],
+                ['label' => $product->name],
+            ]"
+        />
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div data-aos="zoom-in">
-                            @if ($product->image)
-                                <div data-aos="zoom-in">
-                                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                                        class="w-full h-80 object-cover rounded-lg shadow-md">
-                                </div>
-                            @else
-                                <div
-                                    class="w-full h-80 bg-gray-200 flex items-center justify-center text-gray-500 rounded-lg">
-                                    Tidak Ada Gambar</div>
-                            @endif
-                        </div>
-                        <div data-aos="fade-left" data-aos-delay="100">
-                            <h1 class="text-3xl font-bold mb-2 text-desa-brown">{{ $product->name }}</h1>
-                            <span
-                                class="text-sm font-semibold text-desa-green mb-4 block">{{ $product->category ?? 'Umum' }}</span>
-                            <p class="text-2xl font-bold text-desa-skyblue mb-4">Rp
-                                {{ number_format($product->price ?? 0, 0, ',', '.') }}</p>
-                            <p class="text-gray-700 text-lg mb-6">{{ $product->short_description }}</p>
+        <section class="py-12 md:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        @if ($product->image)
+                            <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
+                                class="w-full h-72 md:h-80 object-cover rounded-2xl border border-slate-200">
+                        @else
+                            <div class="w-full h-72 md:h-80 bg-slate-100 flex items-center justify-center text-slate-400 text-sm rounded-2xl">
+                                Tidak Ada Gambar
+                            </div>
+                        @endif
+                    </div>
 
-                            <h3 class="text-xl font-bold text-dark-text mb-2">Deskripsi Lengkap:</h3>
-                            <div class="prose max-w-none text-gray-700 leading-relaxed">
+                    <div>
+                        <span class="text-xs font-semibold text-[var(--color-primary)] mb-2 block">
+                            {{ $product->category ?? 'Umum' }}
+                        </span>
+                        <p class="text-2xl font-bold text-slate-900 mb-6">
+                            Rp {{ number_format($product->price ?? 0, 0, ',', '.') }}
+                        </p>
+
+                        <x-frontend.content-card eyebrow="Deskripsi Lengkap">
+                            <div class="prose prose-sm max-w-none text-slate-700 leading-relaxed">
                                 {!! $product->description ?? 'Tidak ada deskripsi lengkap.' !!}
                             </div>
+                        </x-frontend.content-card>
 
-                            <h3 class="text-xl font-bold text-dark-text mb-2 mt-6">Informasi Pemesanan:</h3>
-                            <div class="space-y-2 text-gray-700">
+                        <div class="mt-4 bg-white rounded-2xl border border-slate-100 p-6">
+                            <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-3">Informasi Pemesanan</p>
+                            <div class="space-y-2 text-sm text-slate-700 mb-4">
                                 @if ($product->contact_person)
                                     <p><strong>Kontak:</strong> {{ $product->contact_person }}</p>
                                 @endif
                                 @if ($product->contact_phone)
-                                    <p><strong>Telepon:</strong> <a href="tel:{{ $product->contact_phone }}"
-                                            class="text-desa-skyblue hover:underline">{{ $product->contact_phone }}</a>
+                                    <p><strong>Telepon:</strong>
+                                        <a href="tel:{{ $product->contact_phone }}" class="text-[var(--color-primary)] hover:underline">{{ $product->contact_phone }}</a>
                                     </p>
                                 @endif
                                 @if ($product->contact_email)
-                                    <p><strong>Email:</strong> <a href="mailto:{{ $product->contact_email }}"
-                                            class="text-desa-skyblue hover:underline">{{ $product->contact_email }}</a>
+                                    <p><strong>Email:</strong>
+                                        <a href="mailto:{{ $product->contact_email }}" class="text-[var(--color-primary)] hover:underline">{{ $product->contact_email }}</a>
                                     </p>
                                 @endif
                                 @if (!$product->contact_person && !$product->contact_phone && !$product->contact_email)
-                                    <p class="text-gray-500">Informasi kontak belum tersedia.</p>
+                                    <p class="text-slate-500">Informasi kontak belum tersedia.</p>
                                 @endif
-                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $product->contact_phone) }}?text=Halo%20saya%20tertarik%20dengan%20produk%20{{ urlencode($product->name) }}%20di%20website%20Desa%."
-                                    target="_blank"
-                                    class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md mt-4">
-                                    <i class="fab fa-whatsapp mr-2"></i> Pesan via WhatsApp
-                                </a>
-                                {{-- Pastikan Font Awesome dimuat untuk ikon WhatsApp --}}
-                                {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> --}}
                             </div>
+                            @if ($product->contact_phone)
+                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $product->contact_phone) }}?text=Halo%20saya%20tertarik%20dengan%20produk%20{{ urlencode($product->name) }}%20di%20website%20Desa."
+                                    target="_blank"
+                                    class="inline-flex items-center px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-all">
+                                    <i class="fa-brands fa-whatsapp mr-2"></i>
+                                    Pesan via WhatsApp
+                                </a>
+                            @endif
                         </div>
                     </div>
+                </div>
 
-                    <div class="mt-8 text-center" data-aos="fade-up" data-aos-delay="200">
-                        <a href="{{ route('products') }}"
-                            class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md">
-                            &larr; Kembali ke Daftar Produk
-                        </a>
-                    </div>
+                <div class="mt-8 text-center">
+                    <a href="{{ route('products') }}"
+                        class="inline-flex items-center px-5 py-2.5 rounded-full border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-all">
+                        <i class="fa-solid fa-arrow-left mr-2 text-[10px]"></i>
+                        Kembali ke Daftar Produk
+                    </a>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </x-app-layout>

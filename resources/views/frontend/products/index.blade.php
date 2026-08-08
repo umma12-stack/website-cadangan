@@ -1,65 +1,55 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $villageName->content }}
-        </h2>
-    </x-slot>
+    <div class="bg-white text-slate-800">
+        <x-frontend.page-header
+            :title="($category && $category !== 'all') ? 'Produk Kategori ' . $category : 'Produk BumDesa'"
+            subtitle="Produk-produk unggulan Badan Usaha Milik Desa."
+            :breadcrumbs="[
+                ['label' => 'BumDesa'],
+            ]"
+        />
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {{-- Filter Sidebar (Kolom Kiri) --}}
-                <div class="lg:col-span-1">
-                    @include('frontend.products.partials._filter_sidebar', [
-                        'categories' => $categories,
-                        'category' => $category,
-                    ])
-                </div>
+        <section class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <div class="lg:col-span-1">
+                        @include('frontend.products.partials._filter_sidebar', [
+                            'categories' => $categories,
+                            'category' => $category,
+                        ])
+                    </div>
 
-                {{-- Daftar Produk (Kolom Kanan) --}}
-                <div class="lg:col-span-3">
-                    <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
-                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-accent);"
-                            data-aos="fade-down">
-                            @if ($category && $category !== 'all')
-                                Produk Kategori {{ $category }}
-                            @else
-                                Produk-Produk Badan Usaha Milik Desa
-                            @endif
-                        </h3>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            @forelse ($products as $index => $product)
-                                <div class="bg-white rounded-lg shadow-xl overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:scale-105 transform"
-                                    data-aos="fade-up" data-aos-delay="{{ 100 * ($index + 1) }}">
-                                    <a href="{{ route('products.show', $product->slug) }}" class="block">
-                                        @if ($product->image)
-                                            <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                                                class="w-full h-56 object-cover">
-                                        @else
-                                            <div
-                                                class="w-full h-56 bg-gray-200 flex items-center justify-center text-gray-500">
-                                                No Image</div>
-                                        @endif
-                                        <div class="p-6">
-                                            <span class="text-sm font-semibold mb-1 block"
-                                                style="color: var(--color-primary);">{{ $product->category ?? 'Umum' }}</span>
-                                            <h4 class="text-xl font-bold mb-2" style="color: var(--color-dark-text);">
-                                                {{ $product->name }}</h4>
-                                            <p class="text-gray-700 text-sm mb-4">
-                                                {{ Str::limit($product->short_description, 100) }}</p>
-                                            <p class="text-2xl font-bold mb-4" style="color: var(--color-secondary);">Rp
-                                                {{ number_format($product->price ?? 0, 0, ',', '.') }}</p>
-                                            <span
-                                                class="inline-block text-white font-bold py-2 px-4 rounded-full text-sm transition-colors duration-300"
-                                                style="background-color: var(--color-primary);">Lihat Detail
-                                                &rarr;</span>
+                    <div class="lg:col-span-3">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            @forelse ($products as $product)
+                                <a href="{{ route('products.show', $product->slug) }}"
+                                    class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-[var(--color-primary-light)] hover:shadow-lg transition-all duration-300">
+                                    @if ($product->image)
+                                        <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
+                                            class="w-full h-40 object-cover">
+                                    @else
+                                        <div class="w-full h-40 bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+                                            No Image
                                         </div>
-                                    </a>
-                                </div>
+                                    @endif
+                                    <div class="p-5">
+                                        <span class="text-xs font-semibold text-[var(--color-primary)] mb-1 block">
+                                            {{ $product->category ?? 'Umum' }}
+                                        </span>
+                                        <h3 class="text-sm font-semibold text-slate-900 mb-1">{{ $product->name }}</h3>
+                                        <p class="text-xs text-slate-600 mb-3">
+                                            {{ Str::limit($product->short_description, 100) }}
+                                        </p>
+                                        <p class="text-base font-bold text-slate-900 mb-3">
+                                            Rp {{ number_format($product->price ?? 0, 0, ',', '.') }}
+                                        </p>
+                                        <span class="inline-flex items-center text-xs font-medium text-[var(--color-primary)]">
+                                            Lihat Detail
+                                            <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+                                        </span>
+                                    </div>
+                                </a>
                             @empty
-                                <p class="col-span-full text-center text-gray-500">Belum ada produk yang dipublikasikan.
-                                </p>
+                                <p class="col-span-full text-sm text-slate-600 text-center py-8">Belum ada produk yang dipublikasikan.</p>
                             @endforelse
                         </div>
 
@@ -69,6 +59,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </x-app-layout>
