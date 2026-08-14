@@ -20,7 +20,7 @@
                                     class="w-full h-72 md:h-96 object-cover rounded-2xl mb-6">
                             @endif
 
-                            <div class="prose max-w-none text-base text-slate-700 leading-relaxed">
+                            <div class="prose prose-xl max-w-none text-slate-700 leading-relaxed">
                                 {!! $article->content !!}
                             </div>
 
@@ -53,7 +53,7 @@
                                                 {{ $comment->created_at->diffForHumans() }}
                                             </div>
                                         </div>
-                                        <p class="text-base text-slate-700 leading-relaxed">{{ $comment->content }}</p>
+                                        <p class="text-xl text-slate-700 leading-relaxed">{{ $comment->content }}</p>
                                     </div>
                                 @empty
                                     <p class="text-sm text-slate-500 text-center py-4">Belum ada komentar yang disetujui. Jadilah yang pertama berkomentar!</p>
