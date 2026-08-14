@@ -29,14 +29,14 @@
                         </span>
 
                         <x-frontend.content-card eyebrow="Profil Lembaga">
-                            <div class="prose prose-sm max-w-none text-slate-700 leading-relaxed">
+                            <div class="prose max-w-none text-base text-slate-700 leading-relaxed">
                                 {!! $institution->description ?? 'Tidak ada deskripsi lengkap untuk lembaga ini.' !!}
                             </div>
                         </x-frontend.content-card>
 
                         <div class="mt-4 bg-white rounded-2xl border border-slate-100 p-6">
                             <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-3">Kontak Lembaga</p>
-                            <div class="space-y-2 text-sm text-slate-700">
+                            <div class="space-y-2 text-base text-slate-700">
                                 @if ($institution->contact_phone)
                                     <p><strong>Telepon:</strong>
                                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $institution->contact_phone) }}"

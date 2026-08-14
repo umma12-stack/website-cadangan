@@ -32,14 +32,14 @@
                         </p>
 
                         <x-frontend.content-card eyebrow="Deskripsi Lengkap">
-                            <div class="prose prose-sm max-w-none text-slate-700 leading-relaxed">
+                            <div class="prose max-w-none text-base text-slate-700 leading-relaxed">
                                 {!! $product->description ?? 'Tidak ada deskripsi lengkap.' !!}
                             </div>
                         </x-frontend.content-card>
 
                         <div class="mt-4 bg-white rounded-2xl border border-slate-100 p-6">
                             <p class="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-3">Informasi Pemesanan</p>
-                            <div class="space-y-2 text-sm text-slate-700 mb-4">
+                            <div class="space-y-2 text-base text-slate-700 mb-4">
                                 @if ($product->contact_person)
                                     <p><strong>Kontak:</strong> {{ $product->contact_person }}</p>
                                 @endif

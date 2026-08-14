@@ -18,7 +18,7 @@
                         </span>
                     @endif
 
-                    <div class="prose prose-sm max-w-none text-slate-700 leading-relaxed">
+                    <div class="prose max-w-none text-base text-slate-700 leading-relaxed">
                         {!! $procedure->steps_requirements !!}
                     </div>
                 </x-frontend.content-card>
