@@ -63,14 +63,10 @@
                     </p>
 
                     <div class="flex flex-wrap gap-3">
-                        <a href="{{ route('surat-online.index') }}"
-                            class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white transition-all">
-                            Ajukan Surat Online
-                            <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                        </a>
                         <a href="{{ route('service-procedures') }}"
-                            class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold border border-white/20 text-white hover:bg-white/10 backdrop-blur-sm transition-all">
-                            Lihat Prosedur Layanan
+                            class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white transition-all">
+                            Daftar Layanan
+                            <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                         </a>
                     </div>
                 </div>
@@ -179,7 +175,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                     @foreach ([
-                        ['route' => 'surat-online.index', 'icon' => 'fa-file-signature', 'title' => 'Pengajuan Surat', 'desc' => 'Ajukan berbagai jenis surat secara online.', 'num' => '01'],
+                        ['route' => 'documents', 'icon' => 'fa-file', 'title' => 'Dokumen Desa', 'desc' => 'Data dokumen publikasi desa.', 'num' => '01'],
                         ['route' => 'service-procedures', 'icon' => 'fa-list-check', 'title' => 'Prosedur Layanan', 'desc' => 'Alur dan persyaratan pelayanan desa.', 'num' => '02'],
                         ['route' => 'aduan.index', 'icon' => 'fa-comments', 'title' => 'Pengaduan Warga', 'desc' => 'Sampaikan aspirasi dan keluhan Anda.', 'num' => '03'],
                         ['route' => 'data-pembangunan.index', 'icon' => 'fa-database', 'title' => 'Data Pembangunan', 'desc' => 'Ikuti progres dan program desa.', 'num' => '04'],

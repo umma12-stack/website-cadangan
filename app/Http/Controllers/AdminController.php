@@ -7,9 +7,8 @@ use App\Models\News;
 use App\Models\Product;
 use App\Models\Gallery;
 use App\Models\Document;
-use App\Models\Event;
+use App\Models\DataPembangunan;
 use App\Models\Institution;
-use App\Models\PengajuanSurat;
 use App\Models\Comment;
 use App\Models\Potential;
 use App\Models\SuratOnline;
@@ -31,7 +30,7 @@ class AdminController extends Controller
         $totalProducts = Product::count();
         $totalGalleries = Gallery::count();
         $totalDocuments = Document::count();
-        $totalEvents = 0;
+        $totalDataPembangunan = DataPembangunan::count();
         $totalInstitutions = Institution::count();
 
         // --- Statistik Layanan & Moderasi ---
@@ -50,7 +49,7 @@ class AdminController extends Controller
         // --- Aktivitas Terbaru ---
         // Eager load news for comments
         $latestNews = News::orderBy('created_at', 'desc')->take(5)->get();
-        $latestServiceRequests = PengajuanSurat::orderBy('created_at', 'desc')->take(5)->get();
+        $latestAduan = Aduan::orderBy('created_at', 'desc')->take(5)->get();
         $latestComments = Comment::where('is_approved', false)->orderBy('created_at', 'desc')->take(5)->with('news')->get();
 
         $totalPotentials = Potential::count();
@@ -60,13 +59,13 @@ class AdminController extends Controller
             'totalProducts',
             'totalGalleries',
             'totalDocuments',
-            'totalEvents',
+            'totalDataPembangunan',
             'totalInstitutions',
             'pendingSuratRequests',
             'totalServiceProcedures',
             'pendingComments',
             'latestNews',
-            'latestServiceRequests',
+            'latestAduan',
             'latestComments',
             'totalVisits',
             'uniqueVisitors',
